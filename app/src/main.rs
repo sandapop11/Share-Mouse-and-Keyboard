@@ -6,7 +6,11 @@
 
 mod app;
 mod crypto;
+#[cfg(any(not(windows), test))]
+mod download;
 mod input;
+#[cfg(any(target_os = "macos", test))]
+mod keys;
 mod net;
 mod protocol;
 mod settings;

@@ -148,6 +148,11 @@ impl ShareMouse {
     }
 }
 
+#[cfg(not(windows))]
+fn banner_frame() -> egui::Frame {
+    egui::Frame::new().fill(Color32::from_rgb(255, 244, 206)).inner_margin(egui::Margin::symmetric(10, 6))
+}
+
 fn setup_style(ctx: &egui::Context) {
     let mut v = egui::Visuals::light();
     v.panel_fill = PAGE_BG;
@@ -202,6 +207,10 @@ impl eframe::App for ShareMouse {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
 
+        #[cfg(target_os = "macos")]
+        self.permission_banner(ui);
+        #[cfg(not(windows))]
+        self.fetch_banner(ui);
         egui::Panel::bottom("footer")
             .frame(egui::Frame::new().fill(CONTROL_BG).inner_margin(egui::Margin::symmetric(10, 6)))
             .show(ui, |ui| self.footer(ui));
@@ -279,6 +288,46 @@ impl ShareMouse {
                         .small()
                         .color(Color32::DARK_GRAY),
                 );
+            });
+        });
+    }
+
+    #[cfg(target_os = "macos")]
+    fn permission_banner(&self, ui: &mut egui::Ui) {
+        if !crate::input::needs_permission() {
+            return;
+        }
+        egui::Panel::top("permission").frame(banner_frame()).show(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                ui.label("To share the mouse and keyboard, turn on ShareMouse under Accessibility.");
+                if ui.button("Open System Settings").clicked() {
+                    crate::input::open_permission_settings();
+                }
+            });
+        });
+    }
+
+    /// Files copied on another computer: offer to get them, or show how far that is.
+    #[cfg(not(windows))]
+    fn fetch_banner(&self, ui: &mut egui::Ui) {
+        use crate::download::Stage;
+        let Some(f) = self.engine.fetch().filter(|f| f.stage != Stage::Done) else { return };
+        egui::Panel::top("fetch").frame(banner_frame()).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                let mb = |b: u64| b as f64 / 1e6;
+                let total = f.list.bytes();
+                ui.label(format!("{} file(s), {:.1} MB, from {}", f.list.files(), mb(total), f.remote.from));
+                if f.stage == Stage::Waiting {
+                    if ui.button("Get files").on_hover_text("Then paste them where you want").clicked() {
+                        self.engine.fetch_files();
+                    }
+                } else {
+                    let got = f.received.load(std::sync::atomic::Ordering::SeqCst);
+                    ui.add(egui::ProgressBar::new(got as f32 / total.max(1) as f32).desired_width(160.0).show_percentage());
+                }
+                if ui.button("Cancel").clicked() {
+                    self.engine.cancel_fetch();
+                }
             });
         });
     }
@@ -536,6 +585,11 @@ impl ShareMouse {
             ui.checkbox(&mut e.use_vk_map, "Use Key Mappings");
             ui.checkbox(&mut e.same_subnet_only, "Same subnet only");
             ui.checkbox(&mut e.show_clip_net_status, "Show clipboard/network status messages");
+            #[cfg(target_os = "macos")]
+            ui.checkbox(&mut e.mac_swap_ctrl_command, "Swap Ctrl and Command").on_hover_text(
+                "Shortcuts feel the same on both: Ctrl+C on a Windows keyboard copies on this Mac, \
+                 and Command+C here copies on Windows.",
+            );
         });
         ui.add_space(6.0);
         group(ui, " Keyboard Shortcuts ", |ui| {

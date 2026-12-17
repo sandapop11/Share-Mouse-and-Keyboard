@@ -1,6 +1,6 @@
 app/target/
 investigation.cany/
-app/Cargo.lock
+app/dist/
 agent-session.jsonl
 checks/
 

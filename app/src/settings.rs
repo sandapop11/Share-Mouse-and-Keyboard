@@ -58,6 +58,9 @@ pub struct Settings {
     pub hotkey_toggle_easy_mouse: u32,
     pub easy_mouse: i32,
 
+    /// On a Mac: Ctrl from other computers acts as Command and the other way round.
+    pub mac_swap_ctrl_command: bool,
+
     // IP mappings
     pub name2ip: String,
 }
@@ -98,6 +101,7 @@ impl Default for Settings {
             hotkey_capture: 83,
             hotkey_toggle_easy_mouse: 0,
             easy_mouse: 1,
+            mac_swap_ctrl_command: true,
             name2ip: "SampleRemoteMachineA 192.168.1.5\r\nSampleRemoteMachineB 192.168.1.6"
                 .to_string(),
         }
@@ -109,10 +113,31 @@ const SETTINGS_DIR: &str = "ShareMouse";
 const OLD_SETTINGS_DIR: &str = "MouseAcross";
 
 fn settings_path(dir: &str) -> PathBuf {
-    let base = std::env::var_os("APPDATA")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| std::env::temp_dir());
-    base.join(dir).join("settings.json")
+    base_dir().join(dir).join("settings.json")
+}
+
+/// Where this system keeps apps' settings.
+fn base_dir() -> PathBuf {
+    let var = |n: &str| std::env::var_os(n).filter(|v| !v.is_empty()).map(PathBuf::from);
+    let dir = if cfg!(windows) {
+        var("APPDATA")
+    } else if cfg!(target_os = "macos") {
+        var("HOME").map(|h| h.join("Library/Application Support"))
+    } else {
+        var("XDG_CONFIG_HOME").or_else(|| var("HOME").map(|h| h.join(".config")))
+    };
+    dir.unwrap_or_else(std::env::temp_dir)
+}
+
+/// Files fetched from other computers, kept until the next fetch.
+#[cfg(not(windows))]
+pub fn received_dir() -> PathBuf {
+    let home = std::env::var_os("HOME").map(PathBuf::from);
+    match home {
+        Some(h) if cfg!(target_os = "macos") => h.join("Library/Caches/ShareMouse"),
+        Some(h) => h.join(".cache/sharemouse"),
+        None => std::env::temp_dir().join("sharemouse"),
+    }
 }
 
 impl Settings {
@@ -145,7 +170,13 @@ impl Settings {
             let _ = std::fs::create_dir_all(dir);
         }
         if let Ok(j) = serde_json::to_vec_pretty(self) {
-            let _ = std::fs::write(p, j);
+            let _ = std::fs::write(&p, j);
+            // Only this user may read it.
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600));
+            }
         }
     }
 
@@ -243,8 +274,24 @@ pub fn key_display(key: &str) -> String {
 pub fn local_machine_name() -> String {
     std::env::var("COMPUTERNAME")
         .or_else(|_| std::env::var("HOSTNAME"))
-        .unwrap_or_else(|_| "THIS-PC".into())
-        .to_uppercase()
+        .ok()
+        .or_else(host_name)
+        // A Mac calls itself NAME.local; the others use NAME.
+        .and_then(|n| n.split('.').next().filter(|n| !n.is_empty()).map(str::to_uppercase))
+        .unwrap_or_else(|| "THIS-PC".into())
+}
+
+#[cfg(unix)]
+fn host_name() -> Option<String> {
+    let mut b = [0u8; 256];
+    let ok = unsafe { libc::gethostname(b.as_mut_ptr() as *mut libc::c_char, b.len() - 1) } == 0;
+    let end = b.iter().position(|&c| c == 0)?;
+    ok.then(|| String::from_utf8_lossy(&b[..end]).into_owned())
+}
+
+#[cfg(not(unix))]
+fn host_name() -> Option<String> {
+    None
 }
 
 /// Must not change with the app name: saved keys can only be decrypted with this exact value.
@@ -291,12 +338,85 @@ fn unprotect(s: &str) -> Option<String> {
     None
 }
 
-#[cfg(not(windows))]
+/// The security key is encrypted with a random key that only this app can get from the
+/// Mac's Keychain.
+#[cfg(target_os = "macos")]
+mod keychain {
+    use super::{b64_decode, b64_encode};
+    use chacha20poly1305::aead::{Aead, KeyInit};
+    use chacha20poly1305::ChaCha20Poly1305;
+    use rand::RngCore;
+    use security_framework::passwords::{get_generic_password, set_generic_password};
+    use std::sync::OnceLock;
+
+    const SERVICE: &str = "ShareMouse";
+    const ACCOUNT: &str = "settings key";
+    const NOT_FOUND: i32 = -25300;
+
+    /// Asked for once per run: the Keychain may show a question each time.
+    fn cipher() -> Option<&'static ChaCha20Poly1305> {
+        static CIPHER: OnceLock<Option<ChaCha20Poly1305>> = OnceLock::new();
+        CIPHER
+            .get_or_init(|| {
+                let key = match get_generic_password(SERVICE, ACCOUNT) {
+                    Ok(k) => k,
+                    Err(e) if e.code() == NOT_FOUND => {
+                        let mut k = vec![0u8; 32];
+                        rand::rngs::OsRng.fill_bytes(&mut k);
+                        set_generic_password(SERVICE, ACCOUNT, &k).ok()?;
+                        k
+                    }
+                    Err(_) => return None,
+                };
+                ChaCha20Poly1305::new_from_slice(&key).ok()
+            })
+            .as_ref()
+    }
+
+    pub fn seal(plain: &str) -> Option<String> {
+        let mut out = vec![0u8; 12];
+        rand::rngs::OsRng.fill_bytes(&mut out);
+        let nonce: [u8; 12] = out[..].try_into().ok()?;
+        out.extend(cipher()?.encrypt(&nonce.into(), plain.as_bytes()).ok()?);
+        Some(format!("keychain:{}", b64_encode(&out)))
+    }
+
+    pub fn open(s: &str) -> Option<String> {
+        let data = b64_decode(s.strip_prefix("keychain:")?)?;
+        let (nonce, body) = data.split_at_checked(12)?;
+        let nonce: [u8; 12] = nonce.try_into().ok()?;
+        String::from_utf8(cipher()?.decrypt(&nonce.into(), body).ok()?).ok()
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn sealed_key_opens_again() {
+        let s = seal("secret key").expect("Keychain is available");
+        assert!(!s.contains("secret"));
+        assert_eq!(open(&s).as_deref(), Some("secret key"));
+        assert_eq!(open("keychain:AAAA"), None);
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn protect(plain: &str) -> String {
+    keychain::seal(plain).unwrap_or_else(|| format!("plain:{}", b64_encode(plain.as_bytes())))
+}
+
+#[cfg(target_os = "macos")]
+fn unprotect(s: &str) -> Option<String> {
+    match s.strip_prefix("plain:") {
+        Some(p) => String::from_utf8(b64_decode(p)?).ok(),
+        None => keychain::open(s),
+    }
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
 fn protect(plain: &str) -> String {
     format!("plain:{}", b64_encode(plain.as_bytes()))
 }
 
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "macos")))]
 fn unprotect(s: &str) -> Option<String> {
     String::from_utf8(b64_decode(s.strip_prefix("plain:")?)?).ok()
 }

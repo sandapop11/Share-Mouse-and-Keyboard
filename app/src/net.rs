@@ -2,6 +2,8 @@
 //! packet stream, heartbeats, layout sync and clipboard. Rules: MECHANICS.md.
 
 use crate::crypto::{self, CbcStream};
+#[cfg(not(windows))]
+use crate::download::{self, Fetch, Stage};
 use crate::input;
 use crate::protocol::{self, ty, Packet, BIG, ID_ALL, SMALL};
 use crate::settings::{self, Settings};
@@ -121,6 +123,11 @@ pub struct Engine {
     share: transfer::Share,
     #[cfg(windows)]
     file_clip: std::sync::OnceLock<Option<virtual_files::Clipboard>>,
+    #[cfg(not(windows))]
+    fetch: Mutex<Option<Fetch>>,
+    /// Packets received from linked computers, for tests.
+    #[cfg(test)]
+    seen: Mutex<Vec<Packet>>,
     dialing: Mutex<HashMap<String, Instant>>,
     last_jump: Mutex<Instant>,
     ctx: egui::Context,
@@ -130,6 +137,12 @@ pub struct Engine {
 impl Engine {
     /// `live` = false starts nothing (used by the screenshot check).
     pub fn start(s: Settings, live: bool, ctx: egui::Context) -> Arc<Self> {
+        Self::start_parts(s, live, live, ctx)
+    }
+
+    /// `desktop` = false links to other computers but leaves this one's input and
+    /// clipboard alone.
+    fn start_parts(s: Settings, live: bool, desktop: bool, ctx: egui::Context) -> Arc<Self> {
         let (tx, rx) = channel();
         let my_id = s.machine_id;
         let e = Arc::new(Engine {
@@ -153,6 +166,10 @@ impl Engine {
             share: transfer::Share::default(),
             #[cfg(windows)]
             file_clip: std::sync::OnceLock::new(),
+            #[cfg(not(windows))]
+            fetch: Mutex::new(None),
+            #[cfg(test)]
+            seen: Mutex::new(Vec::new()),
             dialing: Mutex::new(HashMap::new()),
             last_jump: Mutex::new(Instant::now() - Duration::from_secs(1)),
             ctx,
@@ -181,11 +198,14 @@ impl Engine {
             let e2 = e.clone();
             thread::spawn(move || e2.manager_loop());
         }
-        {
+        if desktop {
+            // Nothing can refer to files fetched by an earlier run any more.
+            #[cfg(not(windows))]
+            let _ = std::fs::remove_dir_all(settings::received_dir());
             let e2 = e.clone();
             thread::spawn(move || e2.clipboard_loop());
+            input::start(e.clone());
         }
-        input::start(e.clone());
         e
     }
 
@@ -193,6 +213,9 @@ impl Engine {
 
     pub fn log(&self, msg: &str) {
         let t = chrono_like_now();
+        // Shown when the app is started from a terminal.
+        #[cfg(not(windows))]
+        eprintln!("{t} {msg}");
         if let Ok(mut l) = self.log.lock() {
             l.push_back(format!("{t} {msg}"));
             while l.len() > 300 {
@@ -584,13 +607,21 @@ impl Engine {
 
     fn dial(self: Arc<Self>, name: String, ip: Option<String>) {
         let port = self.settings().tcp_port.wrapping_add(1);
-        let host = ip.unwrap_or_else(|| name.clone());
+        // Computers that don't find each other by plain name, such as Macs, answer to
+        // NAME.local.
+        let hosts = match ip {
+            Some(ip) => vec![ip],
+            None if name.contains('.') => vec![name.clone()],
+            None => vec![name.clone(), format!("{name}.local")],
+        };
         let started = Instant::now();
         while started.elapsed() < CONNECT_GIVE_UP && self.running.load(Ordering::SeqCst) {
-            let addrs: Vec<SocketAddr> = (host.as_str(), port)
-                .to_socket_addrs()
-                .map(|a| a.filter(|a| a.is_ipv4()).collect())
-                .unwrap_or_default();
+            let addrs: Vec<SocketAddr> = hosts
+                .iter()
+                .filter_map(|h| (h.as_str(), port).to_socket_addrs().ok())
+                .flatten()
+                .filter(|a| a.is_ipv4())
+                .collect();
             for a in &addrs {
                 if let Ok(s) = TcpStream::connect_timeout(a, CONNECT_RETRY) {
                     self.log(&format!("Connected to {name} ({a})"));
@@ -749,6 +780,8 @@ impl Engine {
         if self.is_duplicate(&p) {
             return;
         }
+        #[cfg(test)]
+        self.seen.lock().unwrap().push(p);
         let des = p.des();
         let t = p.ty();
         if t & 0x80 != 0 && !(124..=127).contains(&t) {
@@ -923,7 +956,7 @@ impl Engine {
             Err(arboard::Error::ClipboardOccupied) => return false,
             Err(_) => Vec::new(),
         };
-        let mark = before.unwrap_or_else(|| hash(format!("{files:?}").as_bytes()));
+        let mark = files_mark(before, &files);
         {
             let mut st = self.clip.lock().unwrap();
             let last = st.files_mark.replace(mark);
@@ -1010,17 +1043,116 @@ impl Engine {
         }
         #[cfg(not(windows))]
         {
-            let _ = remote;
-            self.log(&format!("Files were copied on {name}, but pasting them only works on Windows."));
+            let e = self.clone();
+            thread::spawn(move || match remote.list() {
+                Ok((list, _)) => e.files_announced(Fetch::new(Arc::new(remote), list)),
+                Err(x) => e.log(&format!("Files were copied on {name}, but can't be listed: {x}")),
+            });
         }
+    }
+
+    /// The clipboard here needs real files, so small copies are fetched at once and big
+    /// ones when the user asks in the window.
+    #[cfg(not(windows))]
+    fn files_announced(self: Arc<Self>, f: Fetch) {
+        if f.list.skipped > 0 {
+            self.log(&format!("{} item(s) can't be copied and will be left out.", f.list.skipped));
+        }
+        let small = f.list.bytes() <= download::AUTOMATIC_MAX;
+        if let Some(old) = self.fetch.lock().unwrap().replace(f) {
+            old.cancel.store(true, Ordering::SeqCst);
+        }
+        if small {
+            self.fetch_files();
+        } else {
+            self.log("Big copy: press Get files in the ShareMouse window to bring it here.");
+        }
+    }
+
+    #[cfg(not(windows))]
+    pub fn fetch(&self) -> Option<Fetch> {
+        self.fetch.lock().unwrap().clone()
+    }
+
+    #[cfg(not(windows))]
+    pub fn cancel_fetch(&self) {
+        if let Some(f) = self.fetch.lock().unwrap().take() {
+            f.cancel.store(true, Ordering::SeqCst);
+        }
+    }
+
+    /// Get the announced files and put them on the clipboard.
+    #[cfg(not(windows))]
+    pub fn fetch_files(self: &Arc<Self>) {
+        let f = {
+            let mut g = self.fetch.lock().unwrap();
+            let Some(f) = g.as_mut().filter(|f| f.stage == Stage::Waiting) else { return };
+            f.stage = Stage::Running;
+            f.clone()
+        };
+        let e = self.clone();
+        thread::spawn(move || {
+            let from = f.remote.from.clone();
+            let before = clipboard_sequence();
+            let base = settings::received_dir();
+            let dir = base.join(format!("{:016x}", rand::random::<u64>()));
+            let result = std::fs::create_dir_all(&dir).map_err(|x| x.to_string()).and_then(|_| f.run(&dir));
+            let mine = |g: &Option<Fetch>| g.as_ref().is_some_and(|g| Arc::ptr_eq(&g.cancel, &f.cancel));
+            let done = result.and_then(|files| {
+                // Held so the clipboard check doesn't offer these files back.
+                let mut st = e.clip.lock().unwrap();
+                if clipboard_sequence() != before {
+                    return Err("something else was copied here meanwhile".into());
+                }
+                let mut cb = arboard::Clipboard::new().map_err(|x| x.to_string())?;
+                cb.set().file_list(&files).map_err(|x| x.to_string())?;
+                let now = cb.get().file_list().unwrap_or_default();
+                st.files_mark = Some(files_mark(clipboard_sequence(), &now));
+                Ok(files.len())
+            });
+            let mut g = e.fetch.lock().unwrap();
+            match done {
+                Ok(n) => {
+                    e.log(&format!("{n} item(s) from {from} are ready to paste."));
+                    if mine(&g) {
+                        g.as_mut().unwrap().stage = Stage::Done;
+                    }
+                    // Only the newest files are kept.
+                    for old in std::fs::read_dir(&base).into_iter().flatten().flatten() {
+                        if old.path() != dir {
+                            let _ = std::fs::remove_dir_all(old.path());
+                        }
+                    }
+                }
+                Err(x) => {
+                    let _ = std::fs::remove_dir_all(&dir);
+                    e.log(&format!("Getting files from {from} stopped: {x}"));
+                    if mine(&g) {
+                        *g = None;
+                    }
+                }
+            }
+            e.ctx.request_repaint();
+        });
     }
 
     fn clipboard_loop(self: Arc<Self>) {
         let mut cb = None;
+        #[cfg(target_os = "macos")]
+        let mut looked_at = None;
         while self.running.load(Ordering::SeqCst) {
             thread::sleep(CLIP_POLL);
             if !self.settings().share_clipboard || self.trusted().is_empty() {
                 continue;
+            }
+            // macOS may tell the user about every look, so only look after a change.
+            #[cfg(target_os = "macos")]
+            {
+                let now = clipboard_sequence();
+                if now == looked_at {
+                    continue;
+                }
+                looked_at = now;
             }
             if cb.is_none() {
                 cb = arboard::Clipboard::new().ok();
@@ -1111,11 +1243,18 @@ fn read_full(s: &mut TcpStream, buf: &mut [u8], conn: &Conn) -> std::io::Result<
     Ok(())
 }
 
-/// Windows counts every clipboard change, so copying the same files again is noticed.
+/// Identifies one copy of files.
+fn files_mark(sequence: Option<u64>, files: &[std::path::PathBuf]) -> u64 {
+    sequence.unwrap_or_else(|| hash(format!("{files:?}").as_bytes()))
+}
+
+/// Windows and macOS count every clipboard change, so copying the same files again is noticed.
 fn clipboard_sequence() -> Option<u64> {
     #[cfg(windows)]
     return Some(unsafe { windows_sys::Win32::System::DataExchange::GetClipboardSequenceNumber() } as u64);
-    #[cfg(not(windows))]
+    #[cfg(target_os = "macos")]
+    return Some(objc2_app_kit::NSPasteboard::generalPasteboard().changeCount() as u64);
+    #[cfg(not(any(windows, target_os = "macos")))]
     None
 }
 
@@ -1239,5 +1378,183 @@ mod tests {
         assert_eq!(s.layout(), Layout::Vertical);
         assert_eq!(s.machine_matrix, from.machine_matrix);
         assert!(s.matrix_stamp > 20);
+    }
+}
+
+/// Runs the packaged app on a real Mac desktop and links to it as a second computer.
+/// Started by the GitHub build (see .github/workflows/mac.yml), which allows the app to
+/// control the Mac and adds the address 127.0.0.2.
+#[cfg(all(test, target_os = "macos"))]
+mod mac_tests {
+    use super::*;
+    use crate::protocol::{wm, KEY_UP_FLAG};
+    use crate::transfer::tests as t;
+    use objc2_core_foundation::CGPoint;
+    use objc2_core_graphics::*;
+
+    const PORT: u16 = 25100;
+    const PCA: u32 = 101;
+    const PCB: u32 = 202;
+
+    struct App(std::process::Child);
+    impl Drop for App {
+        fn drop(&mut self) {
+            let _ = self.0.kill();
+            let _ = self.0.wait();
+        }
+    }
+
+    fn settings(id: u32) -> Settings {
+        Settings {
+            machine_matrix: ["PCA", "PCB", "", ""].map(String::from),
+            machine_id: id,
+            tcp_port: PORT,
+            my_key_protected: format!("plain:{}", settings::b64_encode(b"TestKey1TestKey1")),
+            first_run: false,
+            name2ip: "PCB 127.0.0.2".into(),
+            ..Default::default()
+        }
+    }
+
+    fn wait(what: &str, mut ok: impl FnMut() -> bool) {
+        let t = Instant::now();
+        while !ok() {
+            assert!(t.elapsed() < Duration::from_secs(20), "timed out: {what}");
+            thread::sleep(Duration::from_millis(20));
+        }
+        println!("ok: {what}");
+    }
+
+    fn send(a: &Engine, mut p: Packet) {
+        p.set_des(PCB);
+        a.queue(p);
+    }
+
+    fn pressed(code: u16) -> bool {
+        CGEventSource::key_state(CGEventSourceStateID::CombinedSessionState, code)
+    }
+
+    /// Unmarked events look like the Mac user's own to the app.
+    fn user_moves(x: f64, y: f64, dx: i64, dy: i64) {
+        let ev = CGEvent::new_mouse_event(None, CGEventType::MouseMoved, CGPoint { x, y }, CGMouseButton::Left);
+        CGEvent::set_integer_value_field(ev.as_deref(), CGEventField::MouseEventDeltaX, dx);
+        CGEvent::set_integer_value_field(ev.as_deref(), CGEventField::MouseEventDeltaY, dy);
+        CGEvent::post(CGEventTapLocation::HIDEventTap, ev.as_deref());
+        thread::sleep(Duration::from_millis(150));
+    }
+
+    fn user_types(code: u16) {
+        for down in [true, false] {
+            CGEvent::post(CGEventTapLocation::HIDEventTap, CGEvent::new_keyboard_event(None, code, down).as_deref());
+            thread::sleep(Duration::from_millis(50));
+        }
+    }
+
+    #[test]
+    #[ignore = "needs the packaged app and a Mac that lets it control the desktop"]
+    fn mac_app_end_to_end() {
+        let exe = std::env::var("SM_APP").expect("SM_APP = path of the app's program");
+        let home = t::TempDir::new();
+        let dir = home.0.join("Library/Application Support/ShareMouse");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("settings.json"), serde_json::to_vec(&settings(PCB)).unwrap()).unwrap();
+        let log = std::env::var("SM_LOG").unwrap_or_else(|_| "/tmp/sharemouse.log".into());
+        let out = std::fs::File::create(&log).unwrap();
+        let _app = App(
+            std::process::Command::new(exe)
+                .env("HOME", &home.0)
+                .env("COMPUTERNAME", "PCB")
+                .stderr(out)
+                .spawn()
+                .unwrap(),
+        );
+        let logged = |s: &str| std::fs::read_to_string(&log).unwrap_or_default().contains(s);
+        wait("the app may control this Mac", || logged("Input hook installed"));
+        wait("the app listens", || logged(&format!("Listening on port {}", PORT + 1)));
+
+        std::env::set_var("COMPUTERNAME", "PCA");
+        let a = Engine::start_parts(settings(PCA), true, false, egui::Context::default());
+        {
+            // The app has this port on every address; this one is more specific.
+            let l = TcpListener::bind(("127.0.0.2", PORT)).unwrap();
+            let a = a.clone();
+            thread::spawn(move || {
+                for s in l.incoming().flatten() {
+                    let a = a.clone();
+                    thread::spawn(move || a.serve_files(s));
+                }
+            });
+        }
+        wait("computers are linked", || a.id_of("PCB") == Some(PCB) && logged("Trusted PCA"));
+        wait("layout arrived", || a.trusted().iter().any(|c| c.sharemouse.load(Ordering::SeqCst)));
+
+        // ----- controlled by the other computer -----
+        let b = input::desktop_bounds();
+        println!("screen {b:?}");
+        for (x, y) in [(300, 200), (b.right - 300, b.bottom - 200), (600, 400)] {
+            let (ux, uy) = (switching::to_universal(x, 0, b.right), switching::to_universal(y, 0, b.bottom));
+            send(&a, Packet::mouse(ux, uy, 0, wm::MOVE));
+            wait("pointer follows", || {
+                input::cursor_pos().is_some_and(|c| (c.0 - x).abs() <= 2 && (c.1 - y).abs() <= 2)
+            });
+        }
+        // F13 does nothing in other apps. Ctrl arrives as Command.
+        for (vk, code, what) in [(0x7C, 105, "key arrives"), (0xA2, 55, "Ctrl arrives as Command")] {
+            send(&a, Packet::key(vk, 0));
+            wait(what, || pressed(code));
+            send(&a, Packet::key(vk, KEY_UP_FLAG));
+            wait("and is released", || !pressed(code));
+        }
+
+        // ----- controlling the other computer -----
+        let got = |f: &dyn Fn(&Packet) -> bool| a.seen.lock().unwrap().iter().any(f);
+        let middle = b.bottom as f64 / 2.0;
+        user_moves(400.0, middle, 0, 0);
+        user_moves(0.0, middle, -400, 0);
+        wait("left edge switches to the other computer", || got(&|p| p.ty() == ty::MACHINE_SWITCHED));
+        a.seen.lock().unwrap().clear();
+        user_moves(0.0, middle, -30, 7);
+        wait("movement is sent", || got(&|p| p.ty() == ty::MOUSE && p.word(3) == wm::MOVE));
+        user_types(11);
+        wait("typing is sent", || got(&|p| p.ty() == ty::KEYBD && p.word(2) == 0x42 && p.word(3) & KEY_UP_FLAG != 0));
+        user_moves(0.0, middle, 100_000, 0);
+        wait("right edge comes back", || logged("Control is back on this computer"));
+        thread::sleep(Duration::from_millis(300));
+        a.seen.lock().unwrap().clear();
+        user_types(105);
+        thread::sleep(Duration::from_millis(500));
+        assert!(!got(&|p| p.ty() == ty::KEYBD), "keys stay here after coming back");
+
+        // ----- clipboard -----
+        let mut cb = arboard::Clipboard::new().unwrap();
+        a.send_clip(ty::CLIPBOARD_TEXT, &protocol::encode_clip_text("from the other computer"));
+        wait("text arrives", || cb.get_text().is_ok_and(|t| t == "from the other computer"));
+        cb.set_text("from this Mac").unwrap();
+        wait("text is sent", || got(&|p| p.ty() == ty::CLIPBOARD_TEXT));
+
+        let src = t::TempDir::new();
+        let roots = t::sample(&src.0);
+        a.offer_files(roots.clone());
+        wait("files are put on the clipboard", || cb.get().file_list().is_ok_and(|f| f.len() == roots.len()));
+        let files = cb.get().file_list().unwrap();
+        println!("{files:?}");
+        for (theirs, ours) in roots.iter().zip(&files) {
+            assert_eq!(theirs.file_name().unwrap().to_string_lossy(), ours.file_name().unwrap().to_string_lossy());
+        }
+        assert!(std::fs::read(roots[0].join("big.bin")).unwrap() == std::fs::read(files[0].join("big.bin")).unwrap());
+        thread::sleep(Duration::from_secs(2));
+        assert!(!got(&|p| p.ty() == ty::FILE_OFFER), "fetched files are not offered back");
+
+        cb.set().file_list(&roots).unwrap();
+        wait("files copied on the Mac are offered", || got(&|p| p.ty() == ty::FILE_OFFER));
+        let offer = a.seen.lock().unwrap().iter().find(|p| p.ty() == ty::FILE_OFFER).unwrap().word(0) as u32;
+        let key = a.keys().unwrap().aes;
+        let r = transfer::Remote::new("PCB".into(), SocketAddr::from(([127, 0, 0, 1], PORT)), key, offer);
+        assert_eq!(r.list().unwrap().0.files(), 4);
+        println!("ok: and can be fetched");
+        if let Ok(p) = std::env::var("SM_SHOT") {
+            let _ = std::process::Command::new("screencapture").args(["-x", &p]).status();
+        }
+        a.running.store(false, Ordering::SeqCst);
     }
 }

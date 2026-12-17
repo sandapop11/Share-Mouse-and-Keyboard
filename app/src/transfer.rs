@@ -223,13 +223,23 @@ impl List {
     }
 }
 
+impl Entry {
+    #[cfg_attr(all(windows, not(test)), allow(dead_code))]
+    pub fn modified(&self) -> SystemTime {
+        let t = Duration::from_nanos(self.mtime.saturating_sub(TO_1970).saturating_mul(100));
+        UNIX_EPOCH + t
+    }
+}
+
 struct Source {
     path: PathBuf,
     entry: Entry,
 }
 
+/// 1970 as a FILETIME.
+const TO_1970: u64 = 11_644_473_600 * 10_000_000;
+
 fn filetime(t: SystemTime) -> u64 {
-    const TO_1970: u64 = 11_644_473_600 * 10_000_000;
     match t.duration_since(UNIX_EPOCH) {
         Ok(d) => TO_1970 + (d.as_nanos() / 100) as u64,
         Err(e) => TO_1970.saturating_sub((e.duration().as_nanos() / 100) as u64),
@@ -251,7 +261,7 @@ fn scan(roots: &[PathBuf]) -> (Vec<Source>, u32) {
     let (mut out, mut skipped) = (Vec::new(), 0);
     for r in roots {
         let name = match r.file_name() {
-            Some(n) => n.to_string_lossy().into_owned(),
+            Some(n) => n.to_string_lossy().replace('\\', "_"),
             // A whole drive: name the folder after its letter.
             None => r.to_string_lossy().chars().filter(|c| c.is_alphanumeric()).collect(),
         };
@@ -286,6 +296,8 @@ fn scan_one(path: &Path, rel: String, out: &mut Vec<Source>, skipped: &mut u32) 
         };
         for c in children {
             match c {
+                // Allowed in Mac and Linux names, but it separates folders here.
+                Ok(c) if c.file_name().to_string_lossy().contains('\\') => *skipped += 1,
                 Ok(c) => scan_one(&c.path(), format!("{rel}\\{}", c.file_name().to_string_lossy()), out, skipped),
                 Err(_) => *skipped += 1,
             }
