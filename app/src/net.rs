@@ -1558,7 +1558,8 @@ mod mac_tests {
         let files = cb.get().file_list().unwrap();
         println!("{files:?}");
         for (theirs, ours) in roots.iter().zip(&files) {
-            assert_eq!(theirs.file_name().unwrap().to_string_lossy(), ours.file_name().unwrap().to_string_lossy());
+            let name = |p: &std::path::Path| transfer::composed(&p.file_name().unwrap().to_string_lossy());
+            assert_eq!(name(theirs), name(ours));
         }
         assert!(std::fs::read(roots[0].join("big.bin")).unwrap() == std::fs::read(files[0].join("big.bin")).unwrap());
         thread::sleep(Duration::from_secs(2));
@@ -1569,7 +1570,9 @@ mod mac_tests {
         let offer = a.seen.lock().unwrap().iter().find(|p| p.ty() == ty::FILE_OFFER).unwrap().word(0) as u32;
         let key = a.keys().unwrap().aes;
         let r = transfer::Remote::new("PCB".into(), SocketAddr::from(([127, 0, 0, 1], PORT)), key, offer);
-        assert_eq!(r.list().unwrap().0.files(), 4);
+        let list = r.list().unwrap().0;
+        assert_eq!(list.files(), 4);
+        assert_eq!(list.entries[0].rel, "Project \u{fc}", "names are sent the way Windows writes them");
         println!("ok: and can be fetched");
         if let Ok(p) = std::env::var("SM_SHOT") {
             let _ = std::process::Command::new("screencapture").args(["-x", &p]).status();

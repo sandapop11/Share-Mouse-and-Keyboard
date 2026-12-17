@@ -257,11 +257,23 @@ fn safe_rel(rel: &str) -> bool {
         })
 }
 
+/// A Mac often gives "ü" as "u" plus a separate accent. To Windows that is a different
+/// name, so names are sent in the usual form.
+#[cfg(target_os = "macos")]
+pub fn composed(name: &str) -> String {
+    objc2_foundation::NSString::from_str(name).precomposedStringWithCanonicalMapping().to_string()
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn composed(name: &str) -> String {
+    name.to_string()
+}
+
 fn scan(roots: &[PathBuf]) -> (Vec<Source>, u32) {
     let (mut out, mut skipped) = (Vec::new(), 0);
     for r in roots {
         let name = match r.file_name() {
-            Some(n) => n.to_string_lossy().replace('\\', "_"),
+            Some(n) => composed(&n.to_string_lossy()).replace('\\', "_"),
             // A whole drive: name the folder after its letter.
             None => r.to_string_lossy().chars().filter(|c| c.is_alphanumeric()).collect(),
         };
@@ -298,7 +310,10 @@ fn scan_one(path: &Path, rel: String, out: &mut Vec<Source>, skipped: &mut u32) 
             match c {
                 // Allowed in Mac and Linux names, but it separates folders here.
                 Ok(c) if c.file_name().to_string_lossy().contains('\\') => *skipped += 1,
-                Ok(c) => scan_one(&c.path(), format!("{rel}\\{}", c.file_name().to_string_lossy()), out, skipped),
+                Ok(c) => {
+                    let name = composed(&c.file_name().to_string_lossy());
+                    scan_one(&c.path(), format!("{rel}\\{name}"), out, skipped)
+                }
                 Err(_) => *skipped += 1,
             }
         }
