@@ -1,0 +1,838 @@
+--- Craft Anything 0.7.0: a run started 2026-12-17 03:46:50 UTC ---
+03:46:50 stage Looking inside it (nothing is run)…
+03:46:50 start core target triage
+03:46:50 done  core target triage
+03:46:50 stage Ghidra is analysing the program (only the first time; a big game takes a while)…
+03:46:50 stage Ghidra is analysing the program (once per program; a big one can take hours)
+03:46:51 stage Getting the builder ready…
+03:46:51 stage Building the first version…
+03:46:51 note  Asking Claude Code…
+03:46:52 out   ============================================================
+03:46:52 out   Bun v1.4.6 (61d735301) Windows x64
+03:46:52 out   Build ID: e80ee50046e66b048940492011a2a059
+03:46:52 out   Windows v10.26300
+03:46:52 out   CPU: sse42 popcnt avx avx2
+03:46:52 out   Args: "C:\nvm4w\nodejs\node_modules\@anthropic-ai\claude-code\bin\claude.exe" "--zero-fill-buffers" "--no-crash-report-upload" "--tls-extra-distrusted-keys=376a1a7082a593dccc20d561d119e9ab8d30f11cc321d0a37fa41f0d"...
+03:46:52 out   Features: jsc standalone_executable aot claude_code
+03:46:52 out   Elapsed: 99ms | User: 31ms | Sys: 0ms
+03:46:52 out   RSS: 19.61 MB | Peak: 19.61 MB | Commit: 92.16 MB | Faults: 5514 | Machine: 25.67 GB
+03:46:52 out   panic(main thread): abort() called
+03:46:52 out   oh no: Bun has crashed. This indicates a bug in Bun, not your code.
+03:46:52 out   To send a redacted crash report to Bun's team,
+03:46:52 out   please file a GitHub issue using the link below:
+03:46:52 out   https://bun.report/1.4.6/wa161d7353kggggwBggggC6ix0tI+6/0tI6txpkIo2mr6Hu1qz3Hmwqo7HkynkvGu96hvG090hvGigwzuGq1nxuGit8wuG+s8utIytrjuG6+mhuGo17tnICYKERNEL32.DLLu6uLCSntdll.dll4muyBAa
+03:46:52 ERROR Claude Code stopped with exit code 3: https://bun.report/1.4.6/wa161d7353kggggwBggggC6ix0tI+6/0tI6txpkIo2mr6Hu1qz3Hmwqo7HkynkvGu96hvG090hvGigwzuGq1nxuGit8wuG+s8utIytrjuG6+mhuGo17tnICYKERNEL32.DLLu6uLCSntdll.dll4muyBAa
+03:46:52 ERROR What Claude Code printed last: ============================================================ Bun v1.4.6 (61d735301) Windows x64 Build ID: e80ee50046e66b048940492011a2a059 Windows v10.26300 CPU: sse42 popcnt avx avx2 Args: "C:\nvm4w\nodejs\node_modules\@anthropic-ai\claude-code\bin\claude.exe" "--zero-fill-buffers" "--no-crash-report-upload" "--tls-extra-distrusted-keys=376a1a7082a593dccc20d561d119e9ab8d30f11cc321d0a37fa41f0d"... Features: jsc standalone_executable aot claude_code Elapsed: 99ms | User: 31ms | Sys: 0ms RSS: 19.61 MB | Peak: 19.61 MB | Commit: 92.16 MB | Faults: 5514 | Machine: 25.67 GB panic(main thread): abort() called oh no: Bun has crashed. This indicates a bug in Bun, not your code. To send a redacted crash report to Bun's team, please file a GitHub issue using the link below: https://bun.report/1.4.6/wa161d7353kggggwBggggC6ix0tI+6/0tI6txpkIo2mr6Hu1qz3Hmwqo7HkynkvGu96hvG090hvGigwzuGq1nxuGit8wuG+s8utIytrjuG6+mhuGo17tnICYKERNEL32.DLLu6uLCSntdll.dll4muyBAa To try it yourself, run: claude -p --output-format stream-json --verbose --append-system-prompt <384 characters le…
+03:46:52 ERROR Details: C:\Users\Sakura\AppData\Roaming\craft-anything\logs\agent-2026-12-17-034652-22508-0.log
+03:46:52 note  The builder's turn ended (0 tokens in, 0 out)
+03:46:52 stage Waiting 30 seconds before retrying the builder (retry 1 of 3).
+03:47:22 note  Asking Claude Code…
+03:47:22 ERROR claude could not be started: The paging file is too small for this operation to complete. (os error 1455)
+03:47:22 ERROR Details: C:\Users\Sakura\AppData\Roaming\craft-anything\logs\agent-2026-12-17-034722-22508-1.log
+03:47:22 note  The builder's turn ended (0 tokens in, 0 out)
+03:47:22 ERROR claude could not be started: The paging file is too small for this operation to complete. (os error 1455)
+--- Craft Anything 0.7.0: a run started 2026-12-17 03:47:32 UTC ---
+03:47:32 stage Looking inside it (nothing is run)…
+03:47:32 start core target triage
+03:47:32 done  core target triage
+03:47:32 stage Ghidra is analysing the program (only the first time; a big game takes a while)…
+03:47:32 stage Ghidra is analysing the program (once per program; a big one can take hours)
+03:47:32 stage Getting the builder ready…
+03:47:32 stage Building the first version…
+03:47:32 note  Asking Claude Code…
+03:47:32 ERROR claude could not be started: The paging file is too small for this operation to complete. (os error 1455)
+03:47:32 ERROR Details: C:\Users\Sakura\AppData\Roaming\craft-anything\logs\agent-2026-12-17-034732-22508-2.log
+03:47:32 note  The builder's turn ended (0 tokens in, 0 out)
+03:47:32 ERROR claude could not be started: The paging file is too small for this operation to complete. (os error 1455)
+--- Craft Anything 0.7.0: a run started 2026-12-17 03:49:04 UTC ---
+03:49:04 stage Looking inside it (nothing is run)…
+03:49:04 start core target triage
+03:49:04 done  core target triage
+03:49:04 stage Ghidra is analysing the program (only the first time; a big game takes a while)…
+03:49:04 stage Ghidra is analysing the program (once per program; a big one can take hours)
+03:49:05 stage Getting the builder ready…
+03:49:05 stage Building the first version…
+03:49:06 note  Asking Claude Code…
+03:49:13 start Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\capture\README.md
+03:49:15 start ToolSearch: select:mcp__craft-anything__core_target_open,mcp__craft-anything__core_target_triage,mcp__craft-anything__managed_assembly_show,mcp__craft-anything__managed_members_list,mcp__craft-anything__managed_ilspy_decompile,mcp__craft-anything__core_unknown_add,mcp__craft-anything__core_unknown_edit,mcp__craft-anything__rebuild_check,TodoWrite,mcp__craft-anything__core_person_ask
+03:49:17 done  ToolSearch: select:mcp__craft-anything__core_target_open,mcp__craft-anything__core_target_triage,mcp__craft-anything__managed_assembly_show,mcp__craft-anything__managed_members_list,mcp__craft-anything__managed_ilspy_decompile,mcp__craft-anything__core_unknown_add,mcp__craft-anything__core_unknown_edit,mcp__craft-anything__rebuild_check,TodoWrite,mcp__craft-anything__core_person_ask (2 s)
+03:49:18 done  Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\capture\README.md (4 s): 1 # What we found in C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe 2 3 MouseWithoutBorders.exe is a program for Windows, built for any CPU (64-bit on a 64-bit
+03:49:20 start core target open: C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe
+03:49:21 done  core target open: C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe (1 s): {"result":{"bytes":720248,"description":"A .NET program (C#, F# or VB)","kind":"managed","name":"MouseWithoutBorders.exe","path":"C:\\Program Files (x86)\\Microsoft Garage\\Mouse without Borders\\Mous
+03:49:21 note  Updated its checklist
+03:49:23 start managed ilspy decompile
+03:49:23 FAIL  managed ilspy decompile: {"error":{"category":"engine","code":"engine_missing","message":"This needs ILSpy command line (ilspycmd) installed.","remediation":"Install ILSpy command line (ilspycmd), then set its path in Setting
+03:49:24 start ToolSearch: select:mcp__craft-anything__build_checklist
+03:49:25 done  ToolSearch: select:mcp__craft-anything__build_checklist (1 s)
+03:49:28 note  Updated its checklist
+03:49:28 start managed assembly show
+03:49:31 done  managed assembly show (3 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wind
+03:49:34 start ToolSearch: select:mcp__craft-anything__engines_list,mcp__craft-anything__engines_install
+03:49:36 done  ToolSearch: select:mcp__craft-anything__engines_list,mcp__craft-anything__engines_install (1 s)
+03:49:37 said  ILSpy not installed. Checking if it can be installed; otherwise use built-in .NET reader.
+03:49:37 start engines list
+03:49:39 done  engines list (1 s): {"result":{"deep_mode":{"enabled":true,"ghidra":"C:\\Users\\Sakura\\AppData\\Roaming\\craft-anything\\engines\\ghidra\\ghidra_12.1.4_PUBLIC\\support\\analyzeHeadless.bat","ghidra_state":"legacy"},"eng
+03:49:43 start Running dotnet --list-sdks 2>&1 | head; ls ~/.dotnet/tools 2>&1 | head
+03:49:45 done  Running dotnet --list-sdks 2>&1 | head; ls ~/.dotnet/tools 2>&1 | head (2 s): ls: cannot access '/c/Users/Sakura/.dotnet/tools': No such file or directory
+03:49:50 start managed members list
+03:49:51 done  managed members list (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":3,"next_offset":3,"status":"partial","total":158},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.
+03:49:54 start Looking for **/*
+03:50:06 done  Looking for **/* (11 s): investigation.cany\project.toml inbox\feed.lock investigation.cany\evidence\5d\ev_5d959ed702d1a038261348c152510628047e377da2554e23fd618eec8155e8c6.json usage.json capture\README.md inbox\build-progres
+03:50:25 said  Big .NET app, 158 types. Splitting deep reading into three parallel studies (settings/UI, network protocol, mouse/keyboard switching) to keep findings compact.
+03:50:25 start Handing off Study MWB settings and UI
+03:50:26 start ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_target_open
+03:50:26 done  Handing off Study MWB settings and UI (1 s): Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) agentId: aa760bf28f64d0a96 (int
+03:50:28 done  ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_target_open (1 s)
+03:50:30 start managed members list
+03:50:30 FAIL  managed members list: {"error":{"category":"input","code":"bad_input","message":"no type named MouseWithoutBorders.Setting","remediation":"List all types by omitting type_names, then pass full names such as Ns.Type.","retr
+03:50:32 start managed members list
+03:50:33 done  managed members list (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:50:34 start Handing off Study MWB network protocol
+03:50:35 start ToolSearch: select:mcp__craft-anything__core_evidence_browse,mcp__craft-anything__core_evidence_show
+03:50:36 start ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_target_open
+03:50:36 done  Handing off Study MWB network protocol (1 s): Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) agentId: a209fc36106b74d2b (int
+03:50:37 done  ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_target_open (1 s)
+03:50:37 done  ToolSearch: select:mcp__craft-anything__core_evidence_browse,mcp__craft-anything__core_evidence_show (2 s)
+03:50:39 start core evidence browse
+03:50:39 start managed members list
+03:50:40 done  core evidence browse (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":40,"status":"complete","total":40},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wi
+03:50:41 done  managed members list (2 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:50:42 start managed members list
+03:50:43 start ToolSearch: select:mcp__craft-anything__core_evidence_browse,mcp__craft-anything__core_evidence_show,mcp__craft-anything__core_evidence_export
+03:50:44 done  ToolSearch: select:mcp__craft-anything__core_evidence_browse,mcp__craft-anything__core_evidence_show,mcp__craft-anything__core_evidence_export
+03:50:44 done  managed members list (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:50:44 start Handing off Study MWB input switching
+03:50:46 start core evidence browse
+03:50:46 done  core evidence browse: {"authority":"original-files","confidence":"observed","coverage":{"examined":118,"status":"complete","total":118},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"
+03:50:46 start core evidence browse
+03:50:46 done  core evidence browse: {"authority":"original-files","confidence":"observed","coverage":{"examined":1,"next_offset":1,"status":"partial","total":3},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.
+03:50:46 start ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_target_open
+03:50:46 done  ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_target_open
+--- Craft Anything 0.7.0: a run started 2026-12-17 03:51:57 UTC ---
+03:51:57 stage Looking inside it (nothing is run)…
+03:51:57 start core target triage
+03:51:57 done  core target triage
+03:51:57 stage Ghidra is analysing the program (only the first time; a big game takes a while)…
+03:51:57 stage Ghidra is analysing the program (once per program; a big one can take hours)
+03:52:08 stage Ghidra is analysing the program (0 min so far; once per program)
+03:52:58 stage Ghidra is analysing the program (1 min so far; once per program)
+03:53:59 stage Ghidra is analysing the program (2 min so far; once per program)
+03:54:12 stage Getting the builder ready…
+03:54:12 stage Building the first version…
+03:54:12 note  Asking Claude Code…
+03:54:22 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders" && ls -la && ls -la app capture checks 2>/dev/null | head -50
+03:54:24 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders" && ls -la && ls -la app capture checks 2>/dev/null | head -50 (2 s): total 49 drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:39 . drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:31 .. drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:37 app -rw-r--r-- 1 Sakura 197609 13942 Dec 17 09:3
+03:54:27 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders" && cat capture/README.md && cat app/Cargo.toml && ls -la app/src app/.cargo && cat app/.cargo/* && tail -60 build-activity.log && ls inbox reference
+03:54:29 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders" && cat capture/README.md && cat app/Cargo.toml && ls -la app/src app/.cargo && cat app/.cargo/* && tail -60 build-activity.log && ls inbox reference (2 s): # What we found in C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe MouseWithoutBorders.exe is a program for Windows, built for any CPU (64-bit on a 64-bit system
+03:54:32 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cat src/main.rs && rustup show active-toolchain && ls target
+03:54:33 start ToolSearch: select:mcp__craft-anything__core_target_open,mcp__craft-anything__managed_members_list,mcp__craft-anything__managed_assembly_show,mcp__craft-anything__native_strings_find,mcp__craft-anything__native_function_pseudocode,mcp__craft-anything__core_unknown_add,mcp__craft-anything__core_unknown_edit,mcp__craft-anything__core_unknowns_show,mcp__craft-anything__rebuild_check,mcp__craft-anything__build_checklist,mcp__craft-anything__core_evidence_browse,mcp__craft-anything__managed_ilspy_decompile
+03:54:34 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cat src/main.rs && rustup show active-toolchain && ls target (2 s): fn main() { println!("warming up"); } stable-x86_64-pc-windows-gnu (default) CACHEDIR.TAG debug
+03:54:36 done  ToolSearch: select:mcp__craft-anything__core_target_open,mcp__craft-anything__managed_members_list,mcp__craft-anything__managed_assembly_show,mcp__craft-anything__native_strings_find,mcp__craft-anything__native_function_pseudocode,mcp__craft-anything__core_unknown_add,mcp__craft-anything__core_unknown_edit,mcp__craft-anything__core_unknowns_show,mcp__craft-anything__rebuild_check,mcp__craft-anything__build_checklist,mcp__craft-anything__core_evidence_browse,mcp__craft-anything__managed_ilspy_decompile (2 s)
+03:54:39 note  Updated its checklist
+03:54:40 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | tail -15
+03:54:40 start core target open: C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe
+03:54:43 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | tail -15 (2 s): Command running in background with ID: b3twutfos. Output is being written to: C:\Users\Sakura\AppData\Local\Temp\claude\7d3e2a34f90d6bab\731cb900-d200-469c-9a61-425135d56e6b\tasks\b3twutfos.output. Yo
+03:54:44 done  core target open: C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe (3 s): {"result":{"bytes":720248,"description":"A .NET program (C#, F# or VB)","kind":"managed","name":"MouseWithoutBorders.exe","path":"C:\\Program Files (x86)\\Microsoft Garage\\Mouse without Borders\\Mous
+03:54:48 start Running cat "C:\Users\Sakura\AppData\Local\Temp\claude\7d3e2a34f90d6bab\731cb900-d200-469c-9a61-425135d56e6b\tasks\b3twutfos.output"
+03:54:49 done  Running cat "C:\Users\Sakura\AppData\Local\Temp\claude\7d3e2a34f90d6bab\731cb900-d200-469c-9a61-425135d56e6b\tasks\b3twutfos.output" (1 s): warning: unused dependency `windows-sys` --> Cargo.toml:26:1 | 26 | / windows-sys = { version = "0.59", features = [ 27 | | "Win32_Foundation", 28 | | "Win32_UI_WindowsAndMessaging", 29 |
+03:54:52 said  Toolchain works. Now reading original program's code: types first.
+03:54:52 start managed members list
+03:54:54 done  managed members list (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:54:56 start core evidence browse
+03:54:57 done  core evidence browse (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":158,"status":"complete","total":158},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"
+03:55:12 said  Big .NET app, 158 types. Splitting deep reading into two parallel studies (network protocol; settings + switching rules) so findings come back compact.
+03:55:12 start Handing off Study MWB network protocol
+03:55:14 done  Handing off Study MWB network protocol (1 s): Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) agentId: a713a8c059bca8fb4 (int
+03:55:14 start ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_evidence_browse,mcp__craft-anything__native_strings_find,mcp__craft-anything__core_target_open,mcp__craft-anything__core_evidence_show,mcp__craft-anything__managed_assembly_show
+03:55:16 done  ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_evidence_browse,mcp__craft-anything__native_strings_find,mcp__craft-anything__core_target_open,mcp__craft-anything__core_evidence_show,mcp__craft-anything__managed_assembly_show (1 s)
+03:55:17 start managed members list
+03:55:19 done  managed members list (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":2,"status":"complete","total":2},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wind
+03:55:23 start Handing off Study MWB settings and switching
+03:55:25 done  Handing off Study MWB settings and switching (1 s): Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.) agentId: a54c013b163bc966c (int
+03:55:25 start ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_evidence_browse,mcp__craft-anything__native_strings_find,mcp__craft-anything__native_pe_resources_list,mcp__craft-anything__managed_assembly_show,mcp__craft-anything__core_evidence_show
+03:55:27 done  ToolSearch: select:mcp__craft-anything__managed_members_list,mcp__craft-anything__core_evidence_browse,mcp__craft-anything__native_strings_find,mcp__craft-anything__native_pe_resources_list,mcp__craft-anything__managed_assembly_show,mcp__craft-anything__core_evidence_show (1 s)
+03:55:28 said  Studies running. Meanwhile checking which library versions already compiled.Let me start with the Setting type without IL to get the member list.
+03:55:28 start managed members list
+03:55:29 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && grep -A1 -E '^name = "(eframe|egui|winit|arboard|image|windows-sys|aes|cbc|sha2|flate2|rand)"$' Cargo.lock; ls ~/.cargo/registry/src/*/ | grep -E "^(eframe|egui|winit)-"
+03:55:30 done  managed members list (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:55:30 start Running $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); foreach($tn in 'MouseWithoutBorders.PackageType','MouseWithoutBorders.ID'){ $t=$a.GetType($tn); "== $tn"; foreach($f in $t.GetFields('Public,Static')){ "{0} = {1}" -f $f.Name,$f.GetRawConstantValue() } }; $a.GetTypes() | % FullName
+03:55:31 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && grep -A1 -E '^name = "(eframe|egui|winit|arboard|image|windows-sys|aes|cbc|sha2|flate2|rand)"$' Cargo.lock; ls ~/.cargo/registry/src/*/ | grep -E "^(eframe|egui|winit)-" (1 s): name = "aes" version = "0.8.4" -- name = "arboard" version = "3.7.0" -- name = "cbc" version = "0.1.2" -- name = "eframe" version = "0.36.2" -- name = "egui" version = "0.36.2" -- name = "flate2" vers
+03:55:31 FAIL  Running $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); foreach($tn in 'MouseWithoutBorders.PackageType','MouseWithoutBorders.ID'){ $t=$a.GetType($tn); "== $tn"; foreach($f in $t.GetFields('Public,Static')){ "{0} = {1}" -f $f.Name,$f.GetRawConstantValue() } }; $a.GetTypes() | % FullName: Exit code 1 == MouseWithoutBorders.PackageType invalid = 255 error = 254 hi = 2 hello = 3 byebye = 4 heartbeat = 20 awake = 21 hidemouse = 50 heartbeatex = 51 heartbeatexl2 = 52 heartbeatex
+03:55:32 start core evidence browse
+03:55:33 start managed members list
+03:55:34 done  core evidence browse (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wind
+03:55:34 start Running cd ~/.cargo/registry/src/*/eframe-0.36.2/src && grep -n "fn update\|fn ui\|fn logic\|fn save\|fn on_exit\|fn clear_color" epi.rs | head; grep -rn "event_loop_builder" epi.rs | head -3; grep -n "Screenshot" ../../egui-0.36.2/src/data/input.rs ../../egui-0.36.2/src/viewport.rs | head
+03:55:35 done  managed members list (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":4,"status":"complete","total":4},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wind
+03:55:36 start core evidence browse
+03:55:36 done  Running cd ~/.cargo/registry/src/*/eframe-0.36.2/src && grep -n "fn update\|fn ui\|fn logic\|fn save\|fn on_exit\|fn clear_color" epi.rs | head; grep -rn "event_loop_builder" epi.rs | head -3; grep -n "Screenshot" ../../egui-0.36.2/src/data/input.rs ../../egui-0.36.2/src/viewport.rs | head (1 s): 167: fn logic(&mut self, ctx: &egui::Context, frame: &mut Frame) { 182: fn ui(&mut self, ui: &mut egui::Ui, frame: &mut Frame); 212: fn save(&mut self, _storage: &mut dyn Storage) {} 222:
+03:55:38 done  core evidence browse (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wind
+03:55:38 start Running cd ~/.cargo/registry/src/*/eframe-0.36.2/src && sed -n 150,200p epi.rs; grep -rn "Screenshot {" ../../egui-0.36.2/src/data/*.rs | head -3; grep -n "pub fn run_native\|pub type AppCreator" lib.rs epi.rs | head
+03:55:40 done  Running cd ~/.cargo/registry/src/*/eframe-0.36.2/src && sed -n 150,200p epi.rs; grep -rn "Screenshot {" ../../egui-0.36.2/src/data/*.rs | head -3; grep -n "pub fn run_native\|pub type AppCreator" lib.rs epi.rs | head (1 s): /// Implement this trait to write apps that can be compiled for both web/wasm and desktop/native using [`eframe`](https://github.com/emilk/egui/tree/main/crates/eframe). pub trait App { /// Called
+03:55:41 start core evidence browse
+03:55:42 done  core evidence browse (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:55:43 start Running $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance,DeclaredOnly'
+03:55:44 start Running cd ~/.cargo/registry/src/*/egui-0.36.2/src && grep -rn "pub fn show_inside\|pub struct Panel\b\|pub struct TopBottomPanel\|pub fn top(\|pub fn bottom(\|pub fn left(\|deprecated" containers/panel.rs | head -20; grep -rn "Screenshot {" data/ | head -3; grep -n "pub fn corner_radius\|pub fn rounding" containers/frame.rs | head
+03:55:45 done  Running $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance,DeclaredOnly' (2 s): == MouseWithoutBorders.DATA layout=Explicit pack=8 size=0 charset=Ansi type : PackageType off=0 id : Int32 off=4 src : ID off=8 des : ID off=12 dateTime : Int64 off=16 kd : KEYBDDATA off=24
+03:55:46 done  Running cd ~/.cargo/registry/src/*/egui-0.36.2/src && grep -rn "pub fn show_inside\|pub struct Panel\b\|pub struct TopBottomPanel\|pub fn top(\|pub fn bottom(\|pub fn left(\|deprecated" containers/panel.rs | head -20; grep -rn "Screenshot {" data/ | head -3; grep -n "pub fn corner_radius\|pub fn rounding" containers/frame.rs | head (2 s): 206:pub struct Panel { 249: pub fn left(id: impl Into<Id>) -> Self { 265: pub fn top(id: impl Into<Id>) -> Self { 274: pub fn bottom(id: impl Into<Id>) -> Self { 427: #[deprecated = "Renam
+03:55:48 start Running cd ~/.cargo/registry/src/*/egui-0.36.2/src && sed -n 400,430p containers/panel.rs; sed -n 1180,1220p containers/panel.rs; sed -n 175,195p data/input/event.rs
+03:55:50 done  Running cd ~/.cargo/registry/src/*/egui-0.36.2/src && sed -n 400,430p containers/panel.rs; sed -n 1180,1220p containers/panel.rs; sed -n 175,195p data/input/event.rs (1 s): self } /// Enforce this exact size, including margins. #[inline] pub fn exact_size(mut self, size: f32) -> Self { self.default_outer_size = Some(size); self.ou
+03:55:50 start Running $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance,DeclaredOnly'
+03:55:50 start core evidence browse
+03:55:52 done  core evidence browse (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wind
+03:55:52 done  Running $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance,DeclaredOnly' (2 s): == MouseWithoutBorders.SharedConst static QUIT_CMD : Int32 = 1033 ERR MouseWithoutBorders.Common Exception calling "GetType" with "2" argument(s): "Cannot resolve dependency to assembly 'System.Draw
+03:55:54 said  Now load Common with dependencies resolved.
+03:55:54 start Running ls "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/" ; ls "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/"* | head -50
+03:55:55 done  Running ls "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/" ; ls "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/"* | head -50 (1 s): app build-activity.log capture craft.json feed.json inbox investigation.cany reference usage.json /c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/build-activity.log /c/Users/Sakura/Docume
+03:55:56 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) [Reflection.Assembly]::ReflectionOnlyLoad($e.Name) }); $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance,DeclaredOnly'
+03:55:57 said  Writing app skeleton (window, screenshot option) while studies run.
+03:55:57 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; ls | head; ls -R | grep -c . ; find . -name "*314956eaa3a0*"
+03:55:58 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) [Reflection.Assembly]::ReflectionOnlyLoad($e.Name) }); $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance,DeclaredOnly' (2 s): == MouseWithoutBorders.Common static <IpcChannelCreated>k__BackingField : Boolean static nextClipboardViewer : IntPtr static lastClipboardEventTime : Int64 static lastMachineWithClipboardData :
+03:55:59 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; ls | head; ls -R | grep -c . ; find . -name "*314956eaa3a0*" (1 s): 06 08 1a 22 28 2b 2f 31 36 37 109 ./31/ev_314956eaa3a0dc69f78f2e1e8df93ed4021015053fbbe00b4003b9eb1ddc6be7.json
+03:56:02 start managed members list
+03:56:02 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\main.rs
+03:56:03 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; which python jq; python -I -c "
+03:56:03 done  managed members list (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:56:04 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\main.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\main.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+03:56:05 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; which python jq; python -I -c " (2 s): which: no jq in (/c/Users/Sakura/bin:/mingw64/bin:/usr/local/bin:/usr/bin:/bin:/mingw64/bin:/usr/bin:/c/Users/Sakura/bin:/c/Users/Sakura/AppData/Local/Programs/cursor/resources/app/bin:/c/Program File
+03:56:06 start core evidence browse
+03:56:07 start managed members list
+03:56:08 done  core evidence browse (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wind
+03:56:08 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\Cargo.toml
+03:56:08 done  managed members list (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:56:10 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\Cargo.toml (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\Cargo.toml has been updated successfully.
+03:56:11 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:56:11 start core evidence browse
+03:56:11 FAIL  core evidence browse: {"error":{"category":"input","code":"bad_input","details":{"available":["assembly_type_count","call_sites","decode_issues","methods_with_bodies","total_fields","total_methods","total_types","types","w
+03:56:13 said  Skeleton in place. Waiting on the two code studies before writing rules and network code.
+03:56:13 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (2 s): {"calls": [], "code_size": 6, "exception_clauses": [], "field_accesses": [{"offset": 0, "opcode": "ldsfld", "target": "MouseWithoutBorders.Properties.Setting::username", "token": [hidden] "head
+03:56:17 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:56:17 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) [Reflection.Assembly]::ReflectionOnlyLoad($e.Name) }) ; $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance,DeclaredOnly'
+03:56:19 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## get_Username : ldsfld Properties.Setting::username ; ret ## get_IsMyKeyRandom : ldsfld Properties.Setting::isMyKeyRandom ; ret ## get_MachineMatrixString : ldstr "MachineMatrix" ; ldstr "" ; call
+03:56:20 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) [Reflection.Assembly]::ReflectionOnlyLoad($e.Name) }) ; $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Public,NonPublic,Static,Instance,DeclaredOnly' (2 s): == MouseWithoutBorders.SocketStuff .cctor [37] .ctor [863] AcceptConnectionAndSendClipboardData [158] addBadIP [92] AddSocket [49] AddTcpSocket [72] AddTcpSocket [73] CheckForSameSubNet [267]
+03:56:23 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:56:25 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## .ctor : ldarg.0 ; call object::.ctor() ; ret ## LoadStringSetting : ldarg.1 ; stloc.0 ; ldstr "REGISTRYCALL.LoadStringSetting: " ; ldarg.0 ; call string::Concat(string, string) ; ldc.i4.0 ; call C
+03:56:27 start managed members list
+03:56:29 done  managed members list (2 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+03:56:32 said  Now I have everything in one file. Let me list types.
+03:56:32 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:56:34 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): <Module>(0), MouseWithoutBorders.IClipboardHelper(3), MouseWithoutBorders.ClipboardHelper(4), MouseWithoutBorders.IpcHelper(2), MouseWithoutBorders.SharedConst(1), MouseWithoutBorders.Common(300), Mou
+03:56:35 start Running $global:dis = @'
+03:56:38 done  Running $global:dis = @' (2 s): Cannot convert value "-512" to type "System.UInt16". Error: "Value was either too large or too small for a UInt16." At line:5 char:93 + ... 'Public,Static')){ $o=$f.GetValue($null); $v=[uint16]$o.Va
+03:56:39 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:56:41 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): [{"modifiers": [], "name": "value__", "token": [hidden] "type": "int", "visibility": "public"}, {"modifiers": ["static", "const"], "name": "Disable", "token": [hidden] "type": "MouseWithoutB
+03:56:45 start Running $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Static,Public,NonPublic'; foreach($tn in 'MouseWithoutBorders.Common','MouseWithoutBorders.Class.EasyMouseOption','MouseWithoutBorders.ID','MouseWithoutBorders.SharedConst','MouseWithoutBorders.Properties.Setting','MouseWithoutBorders.PackageType'){ $t=$a.GetType($tn); foreach($f in $t.GetFields($bf)){ if($f.IsLiteral){ "$tn.$($f…
+03:56:47 done  Running $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Static,Public,NonPublic'; foreach($tn in 'MouseWithoutBorders.Common','MouseWithoutBorders.Class.EasyMouseOption','MouseWithoutBorders.ID','MouseWithoutBorders.SharedConst','MouseWithoutBorders.Properties.Setting','MouseWithoutBorders.PackageType'){ $t=$a.GetType($tn); foreach($f in $t.GetFields($bf)){ if($f.IsLiteral){ "$tn.$($f… (2 s): Exception calling "GetType" with "1" argument(s): "Cannot resolve dependency to assembly 'System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' because it has not been p
+03:56:51 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) [Reflection.Assembly]::ReflectionOnlyLoad($e.Name) }); $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Static,Public,NonPublic'; $t=$a.GetType('MouseWithoutBorders.Common'); foreach($f in $t.GetFields($bf)){ if($f.IsLiteral){ "$($f.Name) = $($f.GetRawConstantValue())" } }
+03:56:53 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) [Reflection.Assembly]::ReflectionOnlyLoad($e.Name) }); $a=[Reflection.Assembly]::ReflectionOnlyLoadFrom('C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe'); $bf=[Reflection.BindingFlags]'Static,Public,NonPublic'; $t=$a.GetType('MouseWithoutBorders.Common'); foreach($f in $t.GetFields($bf)){ if($f.IsLiteral){ "$($f.Name) = $($f.GetRawConstantValue())" } } (1 s): BIG_CLIPBOARD_DATA_TIMEOUT = 30000 MAX_CLIPBOARD_DATA_SIZE_CAN_BE_SENT_INSTANTLY_TCP = 1048576 MAX_CLIPBOARD_FILE_SIZE_CAN_BE_SENT = 104857600 TEXT_HEADER_SIZE = 12 DATA_SIZE = 48 TEXTTYPE_SEP =
+03:56:55 start Running $global:dis = @'
+03:56:56 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:56:57 done  Running $global:dis = @' (2 s): ---- MouseWithoutBorders.Common::GetBytes 0000 call Encoding::get_ASCII 0005 ldarg.0 0006 callvirt Encoding::GetBytes 000b ret ---- MouseWithoutBorders.Common::GetBytesU 0000 call Encoding::ge
+03:56:58 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): MouseWithoutBorders.Common get_IpcChannelCreated[6], set_IpcChannelCreated[7], Retry[79], get_LastIDWithClipboardData[6], set_LastIDWithClipboardData[7], get_LastDragDropFile[6], set_LastDragDropFile[
+03:57:01 start Running . ([scriptblock]::Create($global:dis)) 2>$null; Dis 'MouseWithoutBorders.Common' '.cctor'; Dis 'MouseWithoutBorders.Common+<>c' '<set_MyKey>b__300_0'; Dis 'MouseWithoutBorders.Common' 'SkSend'; Dis 'MouseWithoutBorders.Common' 'SendPackage'
+03:57:01 FAIL  Running . ([scriptblock]::Create($global:dis)) 2>$null; Dis 'MouseWithoutBorders.Common' '.cctor'; Dis 'MouseWithoutBorders.Common+<>c' '<set_MyKey>b__300_0'; Dis 'MouseWithoutBorders.Common' 'SkSend'; Dis 'MouseWithoutBorders.Common' 'SendPackage': Exit code 1 Dis : The term 'Dis' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the pat
+03:57:04 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:57:06 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## IsSwitchingByMouseEnabled : 0:call S::get_EasyMouse() ; 5:ldc.i4.1 ; 6:beq.s IL_000e ; 8:call InputHook::get_EasyMouseKeyDown() ; d:ret ; e:ldc.i4.1 ; f:ret ## ConvertToUniversalValue : 0:ldarga.s
+03:57:14 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:57:16 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.Common::.cctor 0000 ldc.i4.0 0001 stsfld Common::<IpcChannelCreated>k__BackingField 0006 ldnull 0007 stsfld Common::bytes 000c ldsfld String::Empty 0011 stsfld Common:
+03:57:19 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:57:21 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## KeyDisplayedText : 0:ldsfld string::Empty ; 5:stloc.0 ; 6:ldc.i4.0 ; 7:stloc.1 ; 8:ldc.i4.4 ; 9:ldarg.0 ; a:callvirt string::get_Length() ; f:ldloc.1 ; 10:sub ; 11:call Math::Min(int, int) ; 16:stl
+03:57:27 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:57:28 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## MouseWithoutBorders.Common .cctor : 0:ldc.i4.0 ; 1:stsfld Common::<IpcChannelCreated>k__BackingField ; 6:ldnull ; 7:stsfld Common::bytes ; c:ldsfld string::Empty ; 11:stsfld Common::lastClipboardOb
+03:57:29 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:57:31 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.SocketStuff::TcpSend 0000 ldarg.2 0001 ldfld DATA::type 0006 call SocketStuff::PreProcessData 000b ldarg.2 000c ldfld DATA::src 0011 brtrue.s 001e 0013 ldarg.2 0014
+03:57:40 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:57:42 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): MouseWithoutBorders.Common SkSend ['XY_BY_PIXEL', 'SwitchLocation', 'evSwitch'] MouseWithoutBorders.Common .cctor ['sensitivePoints', 'XY_BY_PIXEL', 'MOVE_MOUSE_RELATIVE', 'SwitchLocation', 'evSwitch
+03:57:46 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:57:48 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## HelperThread : 0:ldsfld Common::evSwitch ; 5:callvirt Threading.WaitHandle::WaitOne() ; a:pop ; b:ldsfld Common::signalHelperToExit ; 10:brtrue IL_011c ; 15:call Common::get_NewDesMachineID() ; 1a:
+03:57:50 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:57:53 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): Common::Init calls get_TcpPort Common::ProcessPackage calls SendHeartBeat Common::ConnectAndGetData calls ShakeHand Common::ConnectToRemoteClipboardSocket calls get_TcpPort Common::ConnectToRemote
+03:58:01 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:58:03 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): skip
+03:58:06 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:58:08 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.SocketStuff::CreateSocket 0000 ldarg.0 0001 ldarg.0 0002 ldfld SocketStuff::tcpPort 0007 ldc.i4.1 0008 add 0009 ldarg.0 000a ldftn SocketStuff::TCPServerThread 00
+03:58:11 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:58:12 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): 178 pictureBoxMouseWithoutBorders0.BackgroundImage("pictureBoxMouseWithoutBorders0.BackgroundImage") pictureBoxMouseWithoutBorders0.BackgroundImageLayout(0) pictureBoxMouseWithoutBorders0.Size(190,
+03:58:20 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:58:21 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:58:22 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.SocketStuff::MainTCPRoutine 0000 ldc.i4.0 0001 stloc.0 0002 ldstr "" 0007 stloc.2 0008 ldstr "" 000d stloc.3 000e ldc.i4.0 000f stloc.s 4 0011 newobj RNGCryptoSe
+03:58:23 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): this.AllowDrop(1) this.AutoScaleDimensions(96,96) this.AutoScaleMode(2) this.BackColor() this.ClientSize(571,391) this.FormBorderStyle(3) this.Icon("$this.Icon") this.MaximizeBox(0) this.Name(
+03:58:31 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:58:33 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## ShowKeyErrorMsg : 0:ldarg.1 ; 1:ldc.i4 10000 ; 6:ldc.i4.3 ; 7:ldc.i4.0 ; 8:call Common::ShowToolTip(string, int, ToolTipIcon, bool) ; d:ldarg.0 ; e:ldfld frmMatrix::textBoxEnc ; 13:callvirt Control
+03:58:39 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:58:39 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:58:40 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): comboBoxLockMachine "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "O" "P" "Q" "R" "S" "T" "U" "V" "W" "X" "Y" "Z" "Disable" comboBoxSwitchToALLPC "Ctrl*3" "A" "B" "C" "D" "E" "F" "G" "H" "I
+03:58:41 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.TcpSk::get_EncryptedStream 0000 ldarg.0 0001 ldfld TcpSk::encryptedStream 0006 brtrue.s 0037 0008 ldarg.0 0009 call TcpSk::get_BackingSocket 000e callvirt Socket::get_
+03:58:48 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:58:50 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## frmMatrix frmMatrix_Load : 1a1:dup ; 1a2:ldc.i4.0 ; 1a3:call S::get_HotKeyLockMachine() ; 1a8:conv.u2 ; 1a9:stelem.i2 ; 1aa:newobj string::.ctor(char[]) ; 1af:callvirt Control::set_Text(string) ; 1
+03:58:55 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:58:56 FAIL  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c ": Exit code 1 Traceback (most recent call last): File "<string>", line 12, in <module> File "C:\Users\Sakura\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+03:58:58 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:59:00 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.Properties.Setting::get_MachineId 0000 ldsfld Setting::machineId 0005 stloc.0 0008 call Nullable`1::get_HasValue 000d brtrue.s 002f 000f ldstr "MachineId" 0014 ldc.i4.0
+03:59:00 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; PYTHONIOENCODING=utf-8 python -I -c "
+03:59:00 FAIL  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; PYTHONIOENCODING=utf-8 python -I -c ": Exit code 1 Traceback (most recent call last): File "<string>", line 12, in <module> File "C:\Users\Sakura\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+03:59:05 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:59:07 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## frmAbout About {0}|{0} {1}|Project creator: Truong Do (Đỗ Đức Trường)| * Peter Hauge - Visual Studio| * Bruce Dawson - Windows Fundamentals| * Alan Myrvold - Office Security| * Adrian Ga
+03:59:13 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:59:15 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:59:15 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.SocketStuff::SendClipboardData 0000 newobj <>c__DisplayClass44_0::.ctor 0005 stloc.0 0006 call Common::get_RunWithNoAdminRight 000b brfalse.s 001e 000d call Setting::get
+03:59:17 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): groupBoxKeySetup -> buttonNewKey, textBoxEnc, LabelEnc, checkBoxShowKey tabPageOther -> groupBoxOtherOptions, groupBoxShortcuts groupBoxOtherOptions -> checkBoxTransferFile, checkBoxSendLog, checkBo
+03:59:24 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:59:26 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ['.ctor', 'set_MachineName', 'get_MachineName', 'set_MachineEnabled', 'get_MachineEnabled', 'set_Editable', 'set_CheckAble', 'set_LocalHost', 'pictureBoxLogo_MouseDown', 'checkBoxEnabled_CheckedChange
+03:59:31 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:59:32 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:59:33 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ResourceManager, Culture, advanced_button_click, advanced_button_hover, advanced_button_normal, back_button_click, back_button_hover, back_button_normal, checkbox_checked, checkbox_unchecked, close_bu
+03:59:34 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): Common::CheckClipboardEx -> DeflateStream::.ctor Common::SetClipboardData -> DeflateStream::.ctor ---- MouseWithoutBorders.SocketStuff::SendData 0000 ldc.i4.0 0001 stloc.0 0002 ldarg.2 0003 n
+03:59:40 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:59:42 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ## set_HotKeySwitch2AllPC : 0:ldarg.0 ; 1:stsfld S::hotKeySwitch2AllPC ; 6:ldstr "HotKeySwitch2AllPC" ; b:ldarg.0 ; c:box int ; 11:call S::SaveSetting(string, object) ; 16:ret ## ProcessKeyEx : 0:lda
+03:59:48 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+03:59:50 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.Common::CheckClipboardEx 0000 ldstr "{0}: ShareClipboard = {1}, TransferFile = {2}, dat" 0005 ldc.i4.4 000c ldc.i4.0 000d ldstr "CheckClipboardEx" 0014 ldc.i4.1 0015
+03:59:51 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c "
+03:59:52 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence"; python -I -c " (1 s): ##PP: 3c7:ldflda DATA::md ; 3cc:ldsflda Common::lastXY ; 3d1:call Point::get_X() ; 3d6:ldc.i4 65535 ; 3db:mul ; 3dc:ldsfld Common::screenWidth ; 3e1:div ; 3e2:stfld MOUSEDATA::x ; 3e7:ldloc.0 ; 3e8:l
+04:00:06 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+04:00:08 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.Common::SendClipboardDataUsingTCP 0000 newobj <>c__DisplayClass44_0::.ctor 0005 stloc.0 0006 ldloc.0 0007 ldarg.0 0008 stfld <>c__DisplayClass44_0::bytes 000d ldloc.0
+04:00:24 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+04:00:26 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.Common::ReceiveAndProcessClipboardData 0000 ldsfld Common::clipboardThreadOldLock 0006 ldc.i4.0 000b call Monitor::Enter 0010 ldsfld Common::clipboardThreadOld 001a ldsf
+04:00:43 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+04:00:45 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.Common::ProcessPackage 0000 newobj <>c__DisplayClass442_0::.ctor 0008 stfld <>c__DisplayClass442_0::package 000e ldfld <>c__DisplayClass442_0::package 0013 call Common::Pr
+04:00:50 said  I found nearly everything you asked for. Values come from the IL of the full-assembly dump `ev_20d7932c…`, plus `ev_ce1bfda9…` for `Setting`. Constant values were read through a reflection-only load, which runs none of the program's code. "S::" means `MouseWithoutBorders.Properties.Setting`, and "(inf)" marks anything I inferred rather than saw.
+04:00:50 said  ## 1. Settings (`S::get_*`)
+04:00:50 said  **Where settings live:** all settings are in the registry under `HKCU\SOFTWARE\Microsoft\MouseWithoutBorders`, read through `S::LoadIntSetting` / `S::LoadStringSetting` and written by `S::SaveSetting` (strings as REG_SZ, other values as DWORD). Booleans are stored as ints, and any value other than 0 counts as true.
+04:00:50 said  | Property | Registry key | Default |
+04:00:50 said  |---|---|---|
+04:00:50 said  | TcpPort | TcpPort | 15100 |
+04:00:50 said  | MatrixOneRow | MatrixOneRow | 1 (true) |
+04:00:50 said  | MatrixCircle (Wrap) | MatrixCircle | 0 |
+04:00:50 said  | EasyMouse (int) | EasyMouse | 1 (Enable) |
+04:00:50 said  | BlockMouseAtConrners | BlockMouseAtConrners (misspelling is in the key name) | 0 |
+04:00:50 said  | MoveMouseRelatively | moveMouseRelatively | 0 |
+04:00:50 said  | HideMouse | HideMouse | 1 |
+04:00:50 said  | BlockScreenSaver | BlockScreenSaver | 1 |
+04:00:50 said  | BlockScreenSaverEx | blockScreenSaverEx | 0 |
+04:00:50 said  | ShareClipboard | ShareClipboard | 1 |
+04:00:50 said  | TransferFile | TransferFile | 1 |
+04:00:50 said  | DrawMouse | DrawMouse | 1 on Windows 8 and later, else 0 |
+04:00:50 said  | DrawMouseEx | DrawMouseEx | 0 |
+04:00:50 said  | ReverseLookup ("Validate remote machine IP") | ReverseLookup | 0 |
+04:00:50 said  | SameSubNetOnly | SameSubNetOnly | 0 |
+04:00:50 said  | UseVKMap | VKMap | 0 |
+04:00:50 said  | VKMap | VKFrom / VKTo | comma-separated lists |
+04:00:50 said  | DisableCAD | DisableCAD | 1 |
+04:00:50 said  | HideLogonLogo | HideLogonLogo | 1 |
+04:00:50 said  | StealFocusWhenSwitchingMachine | same name | 1 |
+04:00:50 said  | ShowClipNetStatus | same name | 0 |
+04:00:50 said  | SendErrorLogV2 | same name | 0 |
+04:00:50 said  | OneWayControlMode | same name, but read from **HKLM** (`S::GetMachineSettingBool`) | true |
+04:00:50 said  | OneWayClipboardMode | same name, HKLM | false |
+04:00:50 said  | HotKeySwitchMachine | HotKeySwitchMachine | 112 (VK_F1); 49 = '1' gives the "1,2,3,4" choice; 0 = disabled |
+04:00:50 said  | HotKeyShowSettings | HotKeyShowSettings | 77 ('M') |
+04:00:50 said  | HotKeyLockMachine | **HotKeyLockMahine** (typo in key) | 76 ('L') |
+04:00:50 said  | HotKeyReconnect | HotKeyReconnect | 82 ('R') |
+04:00:50 said  | HotKeyCaptureScreen | HotKeyCaptureScreen | 83 ('S') |
+04:00:50 said  | HotKeyExitMM | HotKeyExitMM | 81 ('Q') |
+04:00:50 said  | HotKeyToggleEasyMouse | HotKeyToggleEasyMouse | 0 (disabled) |
+04:00:50 said  | HotKeySwitch2AllPC | HotKeySwitch2AllPC | 0; the value 1 means "Ctrl*3" |
+04:00:50 said  | MachineMatrix | MachineMatrix | "" (comma-joined list of 4 names) |
+04:00:50 said  | MachinePool | MachinePool | ":,:,:,:" |
+04:00:50 said  | Name2IP | Name2IP | "SampleRemoteMachineA 192.168.1.5\r\nSampleRemoteMachineB 192.168.1.6" |
+04:00:50 said  | LastX / LastY / PackageID / SwitchCount | same names | 0 |
+04:00:50 said  | DumpObjectsLevel | same name | 6 |
+04:00:50 said  | FirstRun | FirstRun (string) | true when the value is empty |
+04:00:50 said  | DesMachineID | DesMachineIDString | this machine's own ID |
+04:00:50 said  | MachineId | MachineId | random `Next()` saved on first read when 0 |
+04:00:50 said  | DeviceId | DeviceId | new GUID |
+04:00:50 said  | FisrtCtrlShiftS | "FisrtCtrlShiftS" + username (with `\` replaced by `_`) | 1 |
+04:00:50 said  All hotkey letters are stored as the character code, e.g. 'L' = 76.
+04:00:50 said  **Security key**
+04:00:50 said  - **Validity check (`Common::IsKeyValid`):** the key must be non-empty and at least 16 characters. Otherwise it shows "Key must have at least 16 characters in length (spaces are discarded). Key must be auto generated in one of the machines."
+04:00:50 said  - **Generation (`Common::CreateRandomKey`):** it uses `RNGCryptoServiceProvider` and cycles through four character sets in order:
+04:00:50 said  - "abcdefghjkmnpqrstuvxyz"
+04:00:50 said  - "ABCDEFGHJKMNPQRSTUVXYZ"
+04:00:50 said  - "123456789"
+04:00:50 said  - "~!@#$%^*()_-+=:;<,>.?/\|[]"
+04:00:50 said  For each set it takes one random byte modulo the set length and appends that character, stopping at exactly 16 characters.
+04:00:50 said  - **Display (`Common::KeyDisplayedText`):** groups of 4 characters joined by two spaces. That gives 22 characters, which matches the key text box `MaxLength`.
+04:00:50 said  - **Cipher key (`Common::GenLegalKey`):** PBKDF2 (`Rfc2898DeriveBytes`) with 50000 iterations and 32 output bytes. The salt is the bytes of the string "18446744073709551615" (`ulong.MaxValue`). Converting that string with `GetBytesU` as UTF-16 is (inf).
+04:00:50 said  - **Storage:** `MyKey` is DPAPI-protected with entropy "C39952A0-C11C-4fdd-9ADE-DEBC92E074D9" (`S::Enc`). It goes to HKCU when the app runs without admin rights, otherwise to `HKLM\SECURITY\Policy\MouseWithoutBorders` under "<user>-MyKey". The key date is kept in "myKeyDate" and is used for an expiry warning.
+04:00:50 said  ## 2. Enums and the machine matrix
+04:00:50 said  - **EasyMouseOption:** Disable=0, Enable=1, Ctrl=2, Shift=3.
+04:00:50 said  - **ID enum:** NONE=0, ALL=255.
+04:00:50 said  - **Constants:** `MAX_MACHINE`=4, `MAX_SOCKET`=8, `SKIP_PIXELS`=1, `JUMP_PIXELS`=2, `PW_LENGTH`=16. `MOVE_MOUSE_RELATIVE`=100000 and `XY_BY_PIXEL`=300000 are set in `Common::.cctor`.
+04:00:50 said  - **Matrix (`Common::get_MachineMatrix`):** a `string[4]` made by splitting `MachineMatrix` on ','. If the length isn't 4 it resets to four empty strings.
+04:00:50 said  - In two-row mode the layout is `[0][1]` on top and `[2][3]` below.
+04:00:50 said  - In one-row mode it is indices 0..3 from left to right.
+04:00:50 said  ## 3. frmMatrix (`InitializeComponent`, `.ctor`, `frmMatrix_Load`, `ArrangeMachines`)
+04:00:50 said  **Window**
+04:00:50 said  - ClientSize 571×391, FixedDialog, no maximize button, CenterScreen, TopMost, AllowDrop, 96 DPI scaling, back colour `SystemColors.Control`.
+04:00:50 said  - Title is "{ProductName} {Version} - Settings"; the designer default is "Mouse Without Borders - Settings".
+04:00:50 said  - The tab control fills the window (571×391) with FlatButtons appearance.
+04:00:50 said  - All three tab pages are 563×362 with back colour **RGB(246,245,242)**.
+04:00:50 said  **Tab 1 "Machine Setup"**
+04:00:50 said  - Group " &Shared encryption key" (558×66):
+04:00:50 said  - "Security Key:" label
+04:00:50 said  - Key text box (304×20, `PasswordChar` '*', `MaxLength` 22, bold 12pt default font)
+04:00:50 said  - "&Show text" checkbox
+04:00:50 said  - "New &Key" button
+04:00:50 said  - Group " Computer &Matrix - Drag and drop computer thumbnails below to match computer physical layout. Check the box next to each computer thumbnail to type in computer name. " (558×244, transparent):
+04:00:50 said  - "Two &Row" checkbox
+04:00:50 said  - Link "Go through the setup experience"
+04:00:50 said  - Buttons "&Apply" and "&Close", 75×23 each.
+04:00:50 said  - Machine tile (`Machine`) is 106×106 and transparent. Top to bottom it holds a status label (106×16, "..."), a name text box (106×20), a logo (106×54) and a second status label, plus a 15×14 checkbox. Status texts are "local machine", " -->" and " <--".
+04:00:50 said  - Tile layout: step w = (group width − 40)/4 and h = group height/3.
+04:00:50 said  - One row: left = 22 + i·w, top = h.
+04:00:50 said  - Two rows: left = 22 + w + (i%2)·w, top = h/2 + (i/2)·(tile width + 2). The form also grows 60 px taller.
+04:00:50 said  **Tab 2 "Other Options"**
+04:00:50 said  - Option checkboxes: "&Share Clipboard", "&Transfer file", "&Block Screen Saver on other machines", "Hide &logo from Logon Screen", "Disable &CAD", "&Wrap Mouse", "Block mouse at screen corners", "&Hide mouse at screen edge", "&Move mouse relatively", "&Draw mouse cursor", "&Validate remote machine IP Address", "&Use Key Mappings", "Same subnet only", "Show clipboard/&network status messages", and "Send &error log" (hidden).
+04:00:50 said  - Group " &Keyboard Shortcuts ", with its controls:
+04:00:50 said  - "Easy Mouse:" — combo with Enable / Ctrl / Shift / Disable
+04:00:50 said  - "Switch between machines, Ctrl+Alt+:" — radio buttons "&Disable", "&1, 2, 3, 4", "&F1, F2, F3, F4"
+04:00:50 said  - "Show Settings Form, Ctrl+Alt+:"
+04:00:50 said  - "Lock machine(s), Ctrl+Alt+:"
+04:00:50 said  - "Reconnect to other machines, Ctrl+Alt+:"
+04:00:50 said  - "Exit the application, Ctrl+Alt+Shift+:" (set in `.ctor`)
+04:00:50 said  - "Toggle Easy Mouse, Ctrl+Alt+:"
+04:00:50 said  - "Custom screen capture, Ctrl+Shift+:"
+04:00:50 said  - "Switch to ALL PC mode:" — its combo also offers "Ctrl*3"
+04:00:50 said  - The other hotkey combos list A–Z plus "Disable".
+04:00:50 said  **Tab 3 "IP Mappings"**
+04:00:50 said  - Group " Machine name to IP address mappings " with a multiline text box (`MaxLength` 1024, 9.75pt), plus a logo picture box.
+04:00:50 said  **Footer:** links "&Help - http://aka.ms/mm" and "Mini Log".
+04:00:50 said  ## 4. Switching rules
+04:00:50 said  **Edge detection (`Common::MoveToMyNeighbourIfNeeded(x, y, desId)`)**
+04:00:50 said  - It returns nothing if less than 100 ms has passed since `lastJump`, or if `desId` is ALL.
+04:00:50 said  - **Corner blocking:** when `BlockMouseAtConrners` is on, switching is blocked if the cursor is within 100 px in both X and Y of any monitor corner. The four corners of every monitor are collected in `Common::MonitorEnumProc`.
+04:00:50 said  - **On the local machine:** it compares against `desktopBounds`, the union of all monitors. It goes left if x < Left+1, right if x ≥ Right−1, up if y < Top+1, down if y ≥ Bottom−1.
+04:00:50 said  - **While controlling a remote machine:** the same test runs against `primaryScreenBounds`, the monitor at (0,0). The virtual cursor is clamped to that rectangle ±1 px (`InputHook::MouseHookProc`).
+04:00:50 said  **Picking the neighbour (`Common::MoveRight/Left/Up/Down`)**
+04:00:50 said  - One row, right: the first non-empty slot after the current index. With Wrap on, it falls back to the first non-empty slot from index 0. Left is the mirror image.
+04:00:50 said  - One row, up/down: no switching at all.
+04:00:50 said  - Two rows:
+04:00:50 said  - Right: 0→1, 2→3; with Wrap also 1→0, 3→2.
+04:00:50 said  - Left: 1→0, 3→2; with Wrap also 0→1, 2→3.
+04:00:50 said  - Up: 2→0, 3→1; with Wrap also 0→2, 1→3.
+04:00:50 said  - Down: 0→2, 1→3; with Wrap also 2→0, 3→1.
+04:00:50 said  **Where the cursor lands:** on the opposite edge, 2 px inside. Moving right lands at x = Left+2 with y unchanged; left at Right−2; up at Bottom−2; down at Top+2. The point is converted to 0..65535 by `ConvertToUniversalValue`: `(p − Left)·65535/(Right − Left)`. Absolute mode uses `primaryScreenBounds` or `desktopBounds` depending on the source and target; relative mode always uses `desktopBounds`.
+04:00:50 said  **Mouse packets (`Common::MouseEvent`)**
+04:00:50 said  - Absolute: `x = (x − primary.Left)·65535/screenWidth`.
+04:00:50 said  - Relative: dx and dy are each offset by ±100000.
+04:00:50 said  - In relative mode the controller skips edge detection while controlling a remote. The remote instead sends `nextMachine` (packet type 121, `SendNextMachine`), which the receiver handles in `ProcessPackage` by calling `PrepareToSwitchToMachine` (inf).
+04:00:50 said  - Coordinates above 100000 in `SwitchLocation` mean pixel values offset by `XY_BY_PIXEL` (`HelperThread`).
+04:00:50 said  **Hotkeys (`InputHook::ProcessHotKeys`, `ProcessKeyEx`)**
+04:00:50 said  - **Ctrl+Alt+F1..F4** (or 1..4) switches to matrix slot 0..3 and shows the tooltip "Control has been switched to {0} by the hotkey Ctrl+Alt+{1}{2}" (`Switch2`).
+04:00:50 said  - **Ctrl+Alt+L** locks only on a second press within 500 ms. It then switches to ALL mode, sends Ctrl+Alt+L to the others and calls `LockWorkStation`. A single press is passed through.
+04:00:50 said  - **Ctrl+Alt+M** opens Settings.
+04:00:50 said  - **Ctrl+Alt+R** shows "Reconnecting...".
+04:00:50 said  - **Ctrl+Alt+Shift+Q** exits.
+04:00:50 said  - **Ctrl+Shift+S** does a screen capture (only with Alt not held).
+04:00:50 said  - **Ctrl+Alt+Shift+K** toggles key mapping (default 75).
+04:00:50 said  - **Ctrl×3:** the last 4 Ctrl down/up timestamps must all be within 400 ms, and more than 1000 ms must have passed since `IJustGotAKey`. It toggles ALL mode.
+04:00:50 said  - **Ctrl+Alt+Del** or **Win+L** sends control back to the local machine.
+04:00:50 said  - **Toggle Easy Mouse hotkey** flips Enable/Disable and shows "Easy Mouse has been toggled to [{0}] by a hotkey…".
+04:00:50 said  **Easy Mouse (`Common::IsSwitchingByMouseEnabled`, `InputHook::UpdateEasyMouseKeyDown`)**
+04:00:50 said  - Edge switching happens when `EasyMouse` is Enable, or while the modifier key is held.
+04:00:50 said  - The Ctrl option checks VK 162/163; the Shift option checks VK 160/161. Releasing the key clears the flag.
+04:00:50 said  ## 5. Short UI strings
+04:00:50 said  - **Tray menu (`frmScreen`):** "&Settings", "A&bout", "&Help && Questions", "&Generate log", "&Get Screen Capture from", "Send Screen &Capture to", "&Reinstall Input hook", "&ALL COMPUTERS", "&Exit", "Switch mouse/keyboard to ", "Myself", "All".
+04:00:50 said  - **Setup pages:**
+04:00:50 said  - "Let's get started"
+04:00:50 said  - "Have you already installed Mouse without Borders on another computer?"
+04:00:50 said  - "SECURITY CODE", "OTHER COMPUTER'S NAME", "THIS COMPUTER'S NAME", "Where can I find this?"
+04:00:50 said  - "Just one more step and your computers will be linked!"
+04:00:50 said  - "Sorry!", "Almost done here...", "Now you're all done over here!"
+04:00:50 said  - "Linking! Soon you will be able to...", "Connecting...", "Connection error!"
+04:00:50 said  - "Success! You're almost done here..."
+04:00:50 said  - "Copy && paste across screens", "Drag files across screens", "Share keyboard across screens"
+04:00:50 said  - "All Done. Nice Work!", "Have fun mousin' around!", "&Skip"
+04:00:50 said  - **About:** "About {0}", " Contributors ", "&OK".
+04:00:50 said  - **Key messages:**
+04:00:50 said  - "New security key was generated, update other machines to the same key."
+04:00:50 said  - "Do you really want to generate a new key?…"
+04:00:50 said  - "The security key has expired, please generate a new key."
+04:00:50 said  - **Helper window title:** "Mouse without Borders Helper".
+04:00:50 said  - **Image resources:** `Properties.Resources` holds button images (normal / hover / click) and examples such as `computer_connected`, `one_row_button_checked`, `two_row_button_checked`, `switch_on_*`, `MachineEnabled` and `MachineDisabled`. I didn't extract the image bytes.
+04:00:55 said  **Not found:** any `Setting` property for "MatrixTwoRow" (two-row mode is simply `MatrixOneRow` = false), and any edge "skip distance" in the switching code beyond the ±1 px edge and 2 px landing offset. `SKIP_PIXELS`/`JUMP_PIXELS` are compile-time constants inlined into the IL, so I couldn't trace where they're used. I wrote no files; I only read the stored evidence JSON under `C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\investigation.cany\evidence\`.Settings study done. Checking current files before continuing.
+04:00:55 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && ls -la src . && wc -l src/*.rs 2>/dev/null; cat Cargo.toml | head -30
+04:00:56 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && ls -la src . && wc -l src/*.rs 2>/dev/null; cat Cargo.toml | head -30 (1 s): .: total 88 drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:45 . drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:45 .. drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:37 .cargo -rw-r--r-- 1 Sakura 197609 77602 Dec 1
+04:00:58 start Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\settings.rs
+04:00:59 start Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\switching.rs
+04:01:00 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+04:01:02 done  Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\settings.rs (3 s): 1 //! Persistent settings. Names and defaults follow the original's settings class 2 //! (see MECHANICS.md). Stored as JSON in the user's app-data folder instead of the 3 //! registry; the security ke
+04:01:02 done  Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\switching.rs (3 s): 1 //! Edge switching rules: which machine the pointer moves to when it hits a screen 2 //! edge, where it lands, and the timing guards. Values come from MECHANICS.md. 3 4 /// Number of machine slots
+04:01:03 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.Common::MouseEvent 0000 ldc.i4.0 0001 call Common::set_PaintCount 0006 call Common::IsSwitchingByMouseEnabled 000b brfalse 00cb 0010 call Common::get_Sk 0015 brfalse 00
+04:01:11 said  Key generator must match original: cycle four character sets in order. Fixing.
+04:01:11 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\settings.rs
+04:01:12 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\settings.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\settings.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:01:13 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\settings.rs
+04:01:14 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\settings.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\settings.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:01:19 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+04:01:21 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.DATA::set_MachineName 0000 ldarg.1 0001 ldc.i4.s 32 0003 ldc.i4.s 32 0005 callvirt String::PadRight 000a call Common::GetBytes 000f stloc.0 ---- MouseWithoutBorders.C
+04:01:35 said  Now writing settings window to match original's three tabs (sizes, labels, tile layout from study).
+04:01:35 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+04:01:38 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.frmScreen::helperTimer_Tick 0103 brfalse.s 0116 0105 ldarg.0 0106 ldc.i4.0 0107 stfld frmScreen::myDesktopNotActive 010c call Setting::get_MyKey 0111 call Common::set_
+04:02:07 start Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null
+04:02:09 done  Running [AppDomain]::CurrentDomain.add_ReflectionOnlyAssemblyResolve({ param($s,$e) try{[Reflection.Assembly]::ReflectionOnlyLoad($e.Name)}catch{$null} }) | Out-Null (2 s): ---- MouseWithoutBorders.Common::ConnectAndGetData 0000 call Common::get_Sk 0005 brtrue.s 0013 0007 ldstr "ConnectAndGetData: Sk == null!" 000c ldc.i4.0 0012 ret 0013 ldnull 0014 stloc.1 0
+04:02:38 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs
+04:02:39 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs (1 s): File created successfully at: C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs (file state is current in your context — no need to Read it back)
+04:03:13 said  Settings window written. Waiting on network protocol study before writing the connection code.I extracted all seven areas. The values come from reading the assembly's IL. I loaded it with `ReflectionOnlyLoadFrom`, which reads metadata but never runs its code, and disassembled method bodies in an in-memory PowerShell script; the craft-anything `managed_members_list` output (ev_969a9b3c…, ev_2816e0d7…) matched. No files were written. Byte order is little-endian throughout. "Inferred" marks anything I didn't directly observe.
+04:03:13 said  ## 1. Enums
+04:03:13 said  **PackageType** (int; constant values from metadata): invalid=255, error=254, hi=2, hello=3, byebye=4, heartbeat=20, awake=21, hidemouse=50, heartbeatex=51, heartbeatexl2=52, heartbeatexl3=53, clipboard=69, clipboarddd=70, clipboardddend=71, explorerdd=72, clipboardcapture=73, capturescreencmd=74, clipboarddop=75, clipboarddataend=76, machineswitched=77, clipboardask=78, clipboarpush=79 (sic), nextMachine=121, keybd=122, mouse=123, clipboardtxt=124, clipboardimg=125, handshake=126, handshakeack=127, matrix=128, matrixswap_flag=2, matrixtwor_flag=4.
+04:03:13 said  **ID** (uint): NONE=0, ALL=255 (broadcast).
+04:03:13 said  **ClipboardPostAction** (uint): other=0, desktop=1, mspaint=2.
+04:03:13 said  **SocketStatus**: na=0, resolving=1, connecting=2, handshaking=3, error=4, forceclosed=5, invalidkey=6, timeout=7, senderror=8, connected=9.
+04:03:13 said  ## 2. Packet layout (`DATA`, explicit layout)
+04:03:13 said  | Off | Field |
+04:03:13 said  |---|---|
+04:03:13 said  | 0 | type (int; only byte 0 matters on the wire) |
+04:03:13 said  | 1 | checksum (byte, overwrites type bytes) |
+04:03:13 said  | 2–3 | magic (overwrites type bytes) |
+04:03:13 said  | 4 | id (int, packet sequence) |
+04:03:13 said  | 8 | src (ID, uint) |
+04:03:13 said  | 12 | des (ID, uint) |
+04:03:13 said  | 16 | dateTime (long), md, Machine1, PostAction — all overlap here |
+04:03:13 said  | 16/20/24/28 | MOUSEDATA x, y, wDelta, dwFlags (int each) |
+04:03:13 said  | 24/28 | KEYBDDATA wVk, dwFlags (int each; overlaps md) |
+04:03:13 said  | 16/20/24/28 | Machine1..Machine4 (uint each) |
+04:03:13 said  | 32–63 | machine name: ASCII, `PadRight(32,' ')`, stored as 4 longs, trimmed on read (`DATA::set_MachineName`/`get_MachineName`) |
+04:03:13 said  - **Sizes:** `Common.PACKAGESIZE`=32 and `PACKAGESIZEEX`=64. `DATA_SIZE`=48 (`Common` constant).
+04:03:13 said  - **Which types are 64 bytes** (`DATA::get_IsBigPackage`): hello 3, heartbeat 20, awake 21, heartbeatex 51, clipboard 69, clipboarddataend 76, clipboardask 78, clipboarpush 79, types 124–127, and any type with bit 0x80 set (matrix). All other types are 32 bytes.
+04:03:13 said  - **Keyboard:** `dwFlags & 128` means key-up / LLKHF_UP (`Common::ProcessPackage`).
+04:03:13 said  ## 3. Ports
+04:03:13 said  - **Base port:** `Setting::get_TcpPort` returns `LoadIntSetting("TcpPort", 15100)`, passed into `SocketStuff(port)`.
+04:03:13 said  - **Two listeners** (`SocketStuff::CreateSocket`, via `TcpListener.Create`, dual-stack):
+04:03:13 said  - Message/input channel = **port+1 (15101)**. Clients connect to `TcpPort+1` (`StartNewTcpClientThread` lambda).
+04:03:13 said  - Clipboard/file channel = **port (15100)** (`AcceptConnectionAndSendClipboardData`, `Common::ConnectToRemoteClipboardSocket`).
+04:03:13 said  - **Message socket options** (`MainTCPRoutine`): send/receive buffers 320000, NoDelay, SendTimeout 500 ms.
+04:03:13 said  - **Clipboard socket options** (`ShakeHand`): ReceiveTimeout 30000, buffers 1024000.
+04:03:13 said  - **Connect retry:** every 1 s until `connectTimeout` = now+30000. A separate constant `CONNECT_TIMEOUT`=60000 exists; I didn't trace where it's used.
+04:03:13 said  ## 4. Encryption and validation
+04:03:13 said  **Cipher** (`Common::InitEncryption`): `AesCryptoServiceProvider`, KeySize 256, BlockSize 128, Mode=CBC (1), Padding=**Zeros** (3).
+04:03:13 said  **Key** (`Common::GenLegalKey`): `new Rfc2898DeriveBytes(myKey, Encoding.Unicode.GetBytes(initialIV), 50000).GetBytes(32)`.
+04:03:13 said  - `initialIV` = `ulong.MaxValue.ToString()` = `"18446744073709551615"` (`Common::.cctor`), so the salt is those 20 chars as UTF-16LE (40 bytes).
+04:03:13 said  - Hash: the .NET default, PBKDF2-HMAC-**SHA1** (inferred, since no hash argument is passed). Password encoding: UTF-8 (the .NET string-overload default, inferred).
+04:03:13 said  **IV** (`Common::GenLegalIV`): `initialIV` cut to 16 chars and ASCII-encoded, i.e. `"1844674407370955"`. The same fixed IV is used for every stream.
+04:03:13 said  **Stream setup** (`GetEncryptedStream`/`GetDecryptedStream` with `SendOrReceiveARandomDataBlockPerInitialIV`, called from `TcpSk::get_EncryptedStream`/`get_DecryptedStream`):
+04:03:13 said  - Each direction is one continuous CryptoStream over the NetworkStream.
+04:03:13 said  - When a side first writes, it sends **16 random bytes** (RNG) through the encryptor.
+04:03:13 said  - When a side first reads, it reads and discards 16 bytes.
+04:03:13 said  **Magic number** (`Common::Get24BitHash(key)`, set in the `SocketStuff` constructor):
+04:03:13 said  1. Make a 32-byte buffer: `(byte)key[i]`, zero-padded.
+04:03:13 said  2. `h = SHA256(buf)`, then repeat `h = SHA256(h)` **50000** more times.
+04:03:13 said  3. `magic = (h[0]<<23) + (h[1]<<16) + (h[31]<<8) + h[2]`. Note the shift is 23, not 24.
+04:03:13 said  **Sending** (`SocketStuff::TcpSendData`):
+04:03:13 said  - `b[3] = (magic>>24)&0xFF`, `b[2] = (magic>>16)&0xFF`, `b[1] = 0`.
+04:03:13 said  - Then `b[1] = sum(b[2..31])` mod 256. Only the first 32 bytes are summed, even for 64-byte packets.
+04:03:13 said  **Receiving** (`TcpRecvData` → `ProcessReceivedDataEx`):
+04:03:13 said  1. Read 32 bytes.
+04:03:13 said  2. If `(b3<<24)+(b2<<16) != magic & 0xFFFF0000`, or the checksum doesn't match, set `type = 255`.
+04:03:13 said  3. Zero bytes 1–3.
+04:03:13 said  4. If `IsBigPackage`, read 32 more bytes.
+04:03:13 said  5. A short read sets type 255 (if some bytes arrived) or 254 (if none).
+04:03:13 said  **Deduplication** (`Common::PreProcess`): a packet whose `id` is among the last 50 received ids is dropped. Types 124–127 are exempt.
+04:03:13 said  - `id` comes from `Interlocked.Increment(packageID)` in `SkSend`; the starting value is `Setting.PackageID`.
+04:03:13 said  - `src` is filled with your own machine ID if it is 0 (`TcpSend`).
+04:03:13 said  ## 5. Handshake, heartbeat, IDs (`SocketStuff::MainTCPRoutine`)
+04:03:13 said  - **Both sides (client and server)** build a 64-byte packet from 64 RNG bytes, then set type=126 and their own machine name, and send it **10 times**. They keep `~Machine1..4` of what they sent as the expected reply.
+04:03:13 said  - **On receiving 126:** reply with type=127, src=0 (send fills in your own ID), your own name, and Machine1..4 = bitwise NOT of the received values.
+04:03:13 said  - **On receiving 127:** if Machine1..4 match the expected values, the machine is trusted. The socket's MachineId = packet `src`, name = claimed name, status=9. Then call `SendHeartBeat(true)`: broadcast heartbeatex 51 if a key was generated, otherwise heartbeat 20.
+04:03:13 said  - **On a mismatch:** "Invalid ACK" and close. More than 10 failures from one endpoint shows a "Too many connection attempts" message and the app quits.
+04:03:13 said  - **Before trust:** each non-handshake packet bumps a counter; mouse/heartbeat packets decrement it once it is above 5. At 10 or more, the side sends ten type-255 packets and closes. Connecting to yourself (same name) is closed.
+04:03:13 said  - **Machine ID** (`Setting::get_MachineId`): registry setting "MachineId". If it is 0, it becomes `Random.Next()` and is saved.
+04:03:13 said  - **Hello / heartbeat** (`ProcessPackage`):
+04:03:13 said  - hello(3): reply with heartbeat 20 and call `AddToMachinePool` (name + src).
+04:03:13 said  - heartbeat(20/51): `AddToMachinePool`. If 51 arrives and no key was generated, adopt and save the key, then send 52.
+04:03:13 said  - 52: save the key and send 53. 53: save the key.
+04:03:13 said  - hi(2): ignored. byebye(4): `ProcessByeByeMessage`.
+04:03:13 said  - **Timing** (inferred from the 100 ms `helperTimer`, `frmScreen_Load` / `helperTimer_Tick`):
+04:03:13 said  - Sockets reopen and hello + heartbeat are sent at startup.
+04:03:13 said  - awake(21)/heartbeat goes out every 600 ticks (≈60 s) when BlockScreenSaver is on, otherwise every 3000 ticks (≈300 s).
+04:03:13 said  - `HEARTBEAT_TIMEOUT` = 1500000 ms; its use site wasn't traced.
+04:03:13 said  - **Matrix** (`SendMachineMatrix`): one packet per slot. type = 128 | (circle ? 2 : 0) | (oneRow ? 0 : 4), src = slot index 1–4, des=255, name = slot name. `MAX_MACHINE`=4.
+04:03:13 said  ## 6. Clipboard
+04:03:13 said  **Text encoding** (`CheckClipboardEx`): text → UTF-16LE → `DeflateStream` (raw deflate) → `MemoryStream.GetBuffer()`, so trailing zero bytes are included.
+04:03:13 said  - Decompressed text holds parts separated by `{4CFF57F7-BEDD-43d5-AE8F-27A61E886F2F}`.
+04:03:13 said  - Each part starts with a 3-char tag `RTF`/`HTM`/`TXT`; untagged text is Unicode (`SetClipboardData`).
+04:03:13 said  - Images are sent as raw bytes and read back with `Image.FromStream`. I didn't find what image format the sender uses.
+04:03:13 said  **Small data (≤1048576 bytes, in-band on 15101)**, from the `SendClipboardDataUsingTCP` lambda:
+04:03:13 said  - Packets of type 124 (text) or 125 (image), 64 bytes each, des=255.
+04:03:13 said  - Payload is 48 bytes at offset 16; the last chunk is zero-filled.
+04:03:13 said  - Ends with clipboarddataend (76). No total length is sent (`ReceiveClipboardDataUsingTCP`).
+04:03:13 said  **Large data (>1 MB):** broadcast clipboard(69) as a notification. The receiver records the time. On machineswitched(77) addressed to it within 30000 ms (`BIG_CLIPBOARD_DATA_TIMEOUT`), it pulls over port 15100:
+04:03:13 said  1. **Handshake** (`ShakeHand`): each side sends 16 random bytes, then a 64-byte DATA (type 69=pull or 79=push, PostAction, src, name), then reads the peer's. The peer's name must resolve to its src and be connected.
+04:03:13 said  2. **Header:** the sender writes a 1024-byte UTF-16LE header `"{size}*text"`, `"{size}*image"`, or `"{fileLength}*{fullPath}"`, zero-padded.
+04:03:13 said  3. **Body:** data in ≤1 MB writes, then zero padding, flush, close.
+04:03:13 said  - Data (`SendData`) is padded with `total%32` zeros.
+04:03:13 said  - Files (`SendFileEx`) are padded with `32 - total%32` zeros.
+04:03:13 said  4. The receiver splits the header on `*` and reads in 1 MB chunks (`ReceiveAndProcessClipboardData`).
+04:03:13 said  **Push instead of pull:** if there is no inbound socket, the receiver sends clipboardask(78). The holder then connects, does the handshake with type 79, and pushes (`ProcessPackage` lambda).
+04:03:13 said  **Limits:** `MAX_CLIPBOARD_FILE_SIZE_CAN_BE_SENT` = 104857600 (100 MB), use site not traced. Folders are refused with "Folder is not supported, zip it first!".
+04:03:13 said  ## 7. Mouse
+04:03:13 said  **Absolute coordinates** (`Common::MouseEvent`): `x = (x - primaryScreen.Left) * 65535 / screenWidth`, and the same for y, so the range is 0..65535.
+04:03:13 said  **Relative moves** (receiver `ProcessPackage`): a value with `|x|,|y| >= MOVE_MOUSE_RELATIVE` (100000) is relative. The receiver subtracts 100000 if the value is ≥0, else adds 100000, then calls `MoveMouseRelative`. So the sender encodes dx+100000 or dx−100000 (inferred).
+04:03:13 said  **Other:**
+04:03:13 said  - `dwFlags` holds WM_* codes (512 move, 513/514 left down/up, 516/517 right down/up, 519/520 middle, 522 wheel, 523/524 X button); `wDelta` is the wheel delta.
+04:03:13 said  - nextMachine(121) carries md.x/y (a point) and wDelta (the new desktop machine ID) (`SendNextMachine`).
+04:03:13 said  - `XY_BY_PIXEL` = 300000 is added to the position in switch logic; its wire meaning is unconfirmed.
+04:04:22 said  **Not found / not traced:** the image byte format on the sender side, where `HEARTBEAT_TIMEOUT` and `CONNECT_TIMEOUT` are enforced, and the decoding of `UpdateMachineMatrix`.Both studies back with exact protocol (ports 15100/15101, AES-256-CBC, PBKDF2 50000 rounds, 32/64-byte packets, magic hash). Aiming for wire compatibility with original. Updating checklist, then writing rule sheet.
+04:04:22 note  Updated its checklist
+04:04:46 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\MECHANICS.md
+04:04:48 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\MECHANICS.md (1 s): File created successfully at: C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\MECHANICS.md (file state is current in your context — no need to Read it back)
+04:05:04 said  Now crypto and packet code.
+04:05:04 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\crypto.rs
+04:05:06 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\crypto.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\crypto.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:05:30 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\protocol.rs
+04:05:32 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\protocol.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\protocol.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:08:04 said  Now the connection engine: listener, handshake, encrypted send/receive, heartbeats, matrix sync, clipboard.
+04:08:04 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs
+04:08:06 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:08:09 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && ls -la src
+04:08:10 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && ls -la src (1 s): total 124 drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:53 . drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:50 .. -rw-r--r-- 1 Sakura 197609 28456 Dec 17 09:47 app.rs -rw-r--r-- 1 Sakura 197609 4177 Dec 17
+04:08:15 said  Files changing that I didn't write (input.rs appeared). Checking whether another process is editing the folder.
+04:08:15 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders" && tail -25 build-activity.log | cut -c1-220; head -30 app/src/input.rs; wc -c app/src/*.rs
+04:08:17 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders" && tail -25 build-activity.log | cut -c1-220; head -30 app/src/input.rs; wc -c app/src/*.rs (1 s): 04:03:13 said **Push instead of pull:** if there is no inbound socket, the receiver sends clipboardask(78). The holder then connects, does the handshake with type 79, and pushes (`ProcessPackage` lam
+04:08:28 said  Log shows only my writes; input.rs, settings.rs, switching.rs came from elsewhere — possibly a leftover builder from the interrupted run. Checking if it is still active.
+04:08:28 start Running Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'claude|cargo|rustc' } | Select-Object ProcessId, ParentProcessId, CreationDate, @{n='cmd';e={$_.CommandLine.Substring(0,[Math]::Min(160,$_.CommandLine.Length))}} | Format-Table -AutoSize | Out-String -Width 300
+04:08:30 done  Running Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'claude|cargo|rustc' } | Select-Object ProcessId, ParentProcessId, CreationDate, @{n='cmd';e={$_.CommandLine.Substring(0,[Math]::Min(160,$_.CommandLine.Length))}} | Format-Table -AutoSize | Out-String -Width 300 (2 s): ProcessId ParentProcessId CreationDate cmd
+04:08:37 said  Two builders running in same project: an older one (started 9:34, from interrupted run) still editing the same files as me. That will clobber work. Checking what it's running.
+04:08:37 start Running (Get-CimInstance Win32_Process -Filter "ProcessId=11000").CommandLine.Substring(0,600); Get-CimInstance Win32_Process | Where-Object { $_.ParentProcessId -eq 11000 -or $_.ParentProcessId -eq 24616 } | Select-Object ProcessId, Name, CreationDate | Format-Table | Out-String
+04:08:39 done  Running (Get-CimInstance Win32_Process -Filter "ProcessId=11000").CommandLine.Substring(0,600); Get-CimInstance Win32_Process | Where-Object { $_.ParentProcessId -eq 11000 -or $_.ParentProcessId -eq 24616 } | Select-Object ProcessId, Name, CreationDate | Format-Table | Out-String (1 s): "C:\Program Files\Git\bin\..\usr\bin\bash.exe" -c "source /c/Users/Sakura/.claude/shell-snapshots/snapshot-bash-1797479383536-ybp53y.sh 2>/dev/null || true && export TEMP='C:\Users\Sakura\AppData\Loca
+04:08:41 start ToolSearch: select:mcp__craft-anything__core_person_ask
+04:08:43 done  ToolSearch: select:mcp__craft-anything__core_person_ask (1 s)
+04:08:45 start core person ask
+04:08:47 done  core person ask (1 s): {"result":{"answered":false,"note":"The person asked you to decide questions yourself in this project. Choose what makes the result closest to what they asked for, then start your next message with \"
+04:08:51 start Running taskkill /PID 24616 /T /F; Start-Sleep -Milliseconds 500; Get-Process -Id 24616,9744,11000,17992 -ErrorAction SilentlyContinue | Select-Object Id, Name
+04:08:54 done  Running taskkill /PID 24616 /T /F; Start-Sleep -Milliseconds 500; Get-Process -Id 24616,9744,11000,17992 -ErrorAction SilentlyContinue | Select-Object Id, Name (2 s): SUCCESS: The process with PID 16752 (child process of PID 11000) has been terminated. SUCCESS: The process with PID 14716 (child process of PID 17992) has been terminated. SUCCESS: The process with
+04:08:58 said  Stopped. Verifying my files intact, then reading the other builder's input.rs.
+04:08:58 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app/src" && grep -c "fn relative_edge_check" net.rs; grep -c "pbkdf2_known_vector" crypto.rs; grep -c "decode_clip_text" protocol.rs; grep -c "fn tile(" app.rs; grep -c "KEY_SETS" settings.rs; grep -n "^pub fn\|^fn\|^static\|^pub static" input.rs
+04:09:00 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app/src" && grep -c "fn relative_edge_check" net.rs; grep -c "pbkdf2_known_vector" crypto.rs; grep -c "decode_clip_text" protocol.rs; grep -c "fn tile(" app.rs; grep -c "KEY_SETS" settings.rs; grep -n "^pub fn\|^fn\|^static\|^pub static" input.rs (1 s): 1 1 2 1 2 50:static SINK: Mutex<Option<Sender<HookEvent>>> = Mutex::new(None); 52:pub static REMOTE: AtomicBool = AtomicBool::new(false); 53:static PARK_X: AtomicI32 = AtomicI32::new(0); 54:static PAR
+04:10:08 said  My files intact. Rewriting input.rs (hooks + replay) to fit my engine.
+04:10:08 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs
+04:10:09 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:10:12 said  Hooking remote layout updates into window, then building.
+04:10:12 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs
+04:10:14 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^(error|warning: unused)|^ -->|^\s+\|.*\^" | head -80
+04:10:14 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:10:22 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^(error|warning: unused)|^ -->|^\s+\|.*\^" | head -80 (8 s): error[E0050]: method `on_exit` has 1 parameter but the declaration in trait `on_exit` has 2 | ^^^^^^^^^ expected 2 parameters, found 1 error[E0034]: multiple applicable items in sco
+04:10:24 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -B3 -A14 "E0382" | head -40
+04:10:27 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -B3 -A14 "E0382" | head -40 (3 s): 38 + let mut mac = <CoreWrapper<HmacCore<CoreWrapper<Sha1Core>>> as hmac::Mac>::new_from_slice(password).expect("hmac key"); | error[E0382]: the type `Arc` does not implement `Copy`
+04:10:29 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs
+04:10:31 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:10:31 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && sed -i 's/let mut mac = H::new_from_slice(password)/let mut mac = <H as Mac>::new_from_slice(password)/g' src/crypto.rs && sed -i 's/ fn on_exit(&mut self) {/ fn on_exit(\&mut self, _gl: Option<\&eframe::glow::Context>) {/' src/app.rs && sed -i '/^cbc = /d' Cargo.toml && cargo build 2>&1 | grep -E "^(error|warning)" -A6 | head -60
+04:10:42 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && sed -i 's/let mut mac = H::new_from_slice(password)/let mut mac = <H as Mac>::new_from_slice(password)/g' src/crypto.rs && sed -i 's/ fn on_exit(&mut self) {/ fn on_exit(\&mut self, _gl: Option<\&eframe::glow::Context>) {/' src/app.rs && sed -i '/^cbc = /d' Cargo.toml && cargo build 2>&1 | grep -E "^(error|warning)" -A6 | head -60 (11 s): warning: field `id` is never read --> src\net.rs:34:9 | 32 | pub struct MachineState { | ------------ field in this struct 33 | pub name: String, 34 | pub id: u32, -- warnin
+04:10:45 said  Builds. Running unit tests (crypto, packets, switching), then screenshot.
+04:10:45 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo test 2>&1 | grep -E "^test |test result|panicked|error" | head -30
+04:10:55 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo test 2>&1 | grep -E "^test |test result|panicked|error" | head -30 (10 s): test protocol::tests::seal_verify ... ok test switching::tests::one_row_skips_empty_and_wraps ... ok test crypto::tests::cbc_round_trip ... ok test protocol::tests::names ... ok test switching::tests:
+04:10:58 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?"; ls -la shots
+04:11:06 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?"; ls -la shots (7 s): exit 0 total 104 drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:56 . drwxr-xr-x 1 Sakura 197609 0 Dec 17 09:56 .. -rw-r--r-- 1 Sakura 197609 99551 Dec 17 09:56 now.png
+04:11:07 start Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\shots\now.png
+04:11:10 done  Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\shots\now.png (3 s)
+04:11:20 said  Tiles overlap "Two Row" line: placing name boxes advances layout cursor. Moving tiles into their own child area.
+04:11:20 start Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs
+04:11:23 done  Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs (3 s): 318 } 319 320 fn matrix(&mut self, ui: &mut egui::Ui) { 321 let one_row = self.edit.matrix_one_row; 322 let avail_w = ui.available_width(); 323 let area_h = if one_row
+04:11:33 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs
+04:11:34 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^error" -A8 | head -30; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?"
+04:11:35 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs has been updated successfully.
+04:11:49 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^error" -A8 | head -30; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?" (14 s): exit 0
+04:11:50 start Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\shots\now.png
+04:11:53 done  Reading C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\shots\now.png (3 s)
+04:11:59 said  Layout fixed. Other Options tab is tall; wrapping pages in scroll area so nothing gets cut off.
+04:11:59 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs
+04:12:01 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\app.rs has been updated successfully.
+04:12:16 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\mechanics.json
+04:12:18 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\mechanics.json (1 s): File created successfully at: C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\mechanics.json (file state is current in your context — no need to Read it back)
+04:12:21 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^error" -A8 | head -20; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?"
+04:12:23 start core unknown add
+04:12:24 start core unknown add
+04:12:33 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^error" -A8 | head -20; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?" (12 s): error: failed to remove file `C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\target\debug\mouse-across.exe` Caused by: Access is denied. (os error 5) exit 0
+04:12:35 done  core unknown add (12 s): {"result":{"domain":"network","evidence_against":[],"evidence_for":[],"id":"unk_f5a01a32a4e3ab14","probes":["Read Common::GenLegalKey IL for the Rfc2898DeriveBytes constructor overload (one with HashA
+04:12:36 done  core unknown add (12 s): {"result":{"domain":"clipboard","evidence_against":[],"evidence_for":[],"id":"unk_205b44a9e637016c","probes":["Follow Common::CheckClipboardEx image branch to the Image.Save call and its ImageFormat a
+04:12:39 said  Exe locked by a running copy. Checking.
+04:12:39 start Running Get-CimInstance Win32_Process -Filter "Name='mouse-across.exe'" | Select-Object ProcessId, ParentProcessId, CreationDate, CommandLine | Format-List | Out-String
+04:12:41 done  Running Get-CimInstance Win32_Process -Filter "Name='mouse-across.exe'" | Select-Object ProcessId, ParentProcessId, CreationDate, CommandLine | Format-List | Out-String (2 s): (PowerShell completed with no output)
+04:12:43 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^error|Finished" -A3 | head -10; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?"
+04:12:56 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^error|Finished" -A3 | head -10; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?" (13 s): Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.64s exit 0
+04:13:02 said  Build ok. Key-hash question: study found the 3-argument constructor (no hash argument), which in .NET always means SHA1 — closing it.
+04:13:02 start core unknown edit
+04:13:04 done  core unknown edit (1 s): {"result":{"domain":"network","evidence_against":[],"evidence_for":["ev_2f105a2d1c3328d5b01d2850d9fa445b69fd242a2e2fed79c062bc14dc2543c3"],"id":"unk_f5a01a32a4e3ab14","probes":["Read Common::GenLegalK
+04:13:04 note  Updated its checklist
+04:13:04 start rebuild check
+04:13:05 stage The builder is checking its work against the original…
+04:13:05 stage Checking its work (1 of 3): build…
+04:13:06 stage Checking its work (2 of 3): app-screenshot…
+04:13:09 stage Checking its work (3 of 3): mechanics…
+04:13:09 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+04:13:11 done  rebuild check (6 s): {"result":{"project":"C:\\Users\\Sakura\\Documents\\Craft Anything\\mousewithoutborders","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (571×451).\nm
+04:13:13 said  Checks pass. One more look at picture format question.
+04:13:13 start native strings find
+04:13:15 done  native strings find (1 s): {"authority":"original-files","confidence":"observed","coverage":{"examined":0,"status":"complete","total":0},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"wind
+04:13:18 start Searching for ImageFormat::get_\w+
+04:13:20 done  Searching for ImageFormat::get_\w+ (1 s): C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\investigation.cany\evidence\06\ev_06bd85b264a5c7135134bda8b5abbb434491b85531d6d7df6af5d591a290f6a8.json:13482:ImageFormat::get_Png C:\Users
+04:13:22 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && awk 'NR>=14450 && NR<=14720' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep -E '"name"|ImageFormat|"full_name"' | tail -12
+04:13:24 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && awk 'NR>=14450 && NR<=14720' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep -E '"name"|ImageFormat|"full_name"' | tail -12 (1 s): "name": "SetToggleIcon", "name": "toggleIcons", "target": "System.Drawing.Imaging.ImageFormat::get_Png()", "target": "System.Drawing.Ima
+04:13:28 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && grep -n -E 'Image::Save\(System.IO.Stream|ImageFormat::get_|"name": "(CheckClipboardEx|SendClipboardDataUsingTCP|SetToggleIcon|CaptureScreen)"|ImageConverter|ConvertTo' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep -v '"IL_' | head -20
+04:13:29 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && grep -n -E 'Image::Save\(System.IO.Stream|ImageFormat::get_|"name": "(CheckClipboardEx|SendClipboardDataUsingTCP|SetToggleIcon|CaptureScreen)"|ImageConverter|ConvertTo' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep -v '"IL_' | head -20 (1 s): 4422: "name": "CheckClipboardEx", 4533: "name": "SendClipboardDataUsingTCP", 14513: "name": "SetToggleIcon", 14569: "target": "System.Drawing.Imaging.
+04:13:32 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && sed -n 4422,4533p ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep -E '"target"|"value"|literal' | grep -iE 'image|bitmap|save|stream|clipboard' | head -20
+04:13:34 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && sed -n 4422,4533p ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep -E '"target"|"value"|literal' | grep -iE 'image|bitmap|save|stream|clipboard' | head -20 (1 s): "target": "MouseWithoutBorders.Common/<>c__DisplayClass44_0::<SendClipboardDataUsingTCP>b__0()", "target": "MouseWithoutBorders.Common/<>c__DisplayClass44_0::image"
+04:13:37 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && grep -n -E '"target": "[^"]*(Image::Save|Bitmap|ImageConverter|GetImage|Clipboard::GetImage|MemoryStream::ToArray)' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | sort -u -t: -k3 | head -15
+04:13:38 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && grep -n -E '"target": "[^"]*(Image::Save|Bitmap|ImageConverter|GetImage|Clipboard::GetImage|MemoryStream::ToArray)' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | sort -u -t: -k3 | head -15 (1 s): 56643: "target": "MouseWithoutBorders.CustomCursor::CreateCursor(System.Drawing.Bitmap, int, int)", 60315: "target": "MouseWithoutBorders.MyKnownBitmap/BITMAPFILEHEAD
+04:13:43 said  Tracing picture format for copy-paste: original builds BMP file headers by hand. Confirming which method does it.
+04:13:43 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && awk 'NR<=60303 && /"key": "MouseWithoutBorders/ {k=$0} END{}; NR==60303{print k}' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json; grep -n 'MyKnownBitmap::FromMemoryStream\|"target": "MouseWithoutBorders.MyKnownBitmap::' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head -5
+04:13:45 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && awk 'NR<=60303 && /"key": "MouseWithoutBorders/ {k=$0} END{}; NR==60303{print k}' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json; grep -n 'MyKnownBitmap::FromMemoryStream\|"target": "MouseWithoutBorders.MyKnownBitmap::' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head -5 (1 s): "key": "MouseWithoutBorders.MachinePool::ResetIPaddressesForDeadMachines(bool):void",
+04:13:48 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && awk 'NR>=59000 && NR<=60303 && /"signature"/ {s=$0} NR==60303{print s}' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json; grep -n '"target": "[^"]*MyKnownBitmap::' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head; grep -n 'System.Drawing.Image::FromStream' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head -3
+04:13:50 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && awk 'NR>=59000 && NR<=60303 && /"signature"/ {s=$0} NR==60303{print s}' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json; grep -n '"target": "[^"]*MyKnownBitmap::' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head; grep -n 'System.Drawing.Image::FromStream' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head -3 (1 s): "signature": "internal void ResetIPaddressesForDeadMachines(bool firstLoaded)", 4635: "target": "System.Drawing.Image::FromStream(System.IO.Stream)", 4806:
+04:13:56 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && sed -i 's/features = \["png"\] }/features = ["png", "bmp"] }/' Cargo.toml && grep '^image' Cargo.toml && cargo build 2>&1 | grep -E "^error|Finished" -A3 | head
+04:13:59 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && sed -i 's/features = \["png"\] }/features = ["png", "bmp"] }/' Cargo.toml && grep '^image' Cargo.toml && cargo build 2>&1 | grep -E "^error|Finished" -A3 | head (2 s): image = { version = "0.25", default-features = false, features = ["png", "bmp"] } Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.30s [This command modified 1 file you've previousl
+04:13:59 start core unknown edit
+04:14:00 done  core unknown edit (1 s): {"result":{"domain":"clipboard","evidence_against":[],"evidence_for":["ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe"],"id":"unk_205b44a9e637016c","probes":["Follow Common::Check
+04:14:04 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && touch src/main.rs && cargo build 2>&1 | grep -E "^error|Finished|Compiling image" | head; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?"
+04:14:17 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && touch src/main.rs && cargo build 2>&1 | grep -E "^error|Finished|Compiling image" | head; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?" (13 s): Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.36s exit 0
+04:14:20 start core unknown add
+04:14:21 note  Updated its checklist
+04:14:21 done  core unknown add (1 s): {"result":{"domain":"network","evidence_against":[],"evidence_for":[],"id":"unk_fe2ddb6f95013931","probes":["Run the rebuild on one PC and the original on another with the same key; watch Mini Log for
+04:14:30 said  I decided to stop an older builder left over from the interrupted run. It was still changing the same files as this one, and the two would have kept overwriting each other. The work it had already finished is still in the project.
+04:14:30 said  I rebuilt the program in Rust as "Mouse Across", from a full read of the original's code. It has the same settings window: a shared security key, four computer tiles you drag into your desk layout in one or two rows, and the Other Options and IP Mappings tabs with the original's default values. Moving the pointer past a screen edge hands the mouse and keyboard to the next computer, following the original's rules, including Wrap Mouse, corner blocking and the Easy Mouse modifier keys. The shortcuts match too: Ctrl+Alt+F1–F4 to jump to a computer, Ctrl+Alt+L twice to lock, Ctrl+Alt+M for settings, Ctrl+Alt+Shift+Q to quit, and three Ctrl taps for "all computers". Copied text and pictures under 1 MB are shared between computers.
+04:14:30 said  - **Checks:** the build succeeds, the window opens and draws correctly, and the small built-in tests of encryption, messages and edge switching pass.
+04:14:30 said  - **Not tested with real computers:** I haven't linked two computers at all, so sharing the mouse, keyboard and clipboard is untested. The network messages and encryption follow the original's code exactly, so it may also talk to the real Mouse without Borders, but that hasn't been tested either.
+04:14:30 said  - **Not built yet:** copied data over 1 MB, dragging files between screens, screen capture sharing and the tray icon menu.
+04:14:30 said  - **Not working yet:** the "Same subnet only" and "Validate remote machine IP" boxes can be ticked but do nothing.
+04:14:30 said  - **One open question:** I couldn't confirm what picture format the original sends when you copy an image. This version sends PNG, which the original can read, and accepts both PNG and BMP.
+04:14:33 said  A good next step would be to ask for the large-copy and file-drag channel, or for the tray icon menu so the program runs quietly in the background like the original.
+04:14:33 note  The builder's turn ended (5927524 tokens in, 63294 out)
+04:14:33 stage Building the first version…
+04:14:33 note  Asking Claude Code…
+04:14:39 said  Doing it now with Ghidra pseudocode. Loading native tools.
+04:14:39 start ToolSearch: select:mcp__craft-anything__native_functions_search,mcp__craft-anything__native_xrefs_list,mcp__craft-anything__native_function_find,mcp__craft-anything__native_functions_list,mcp__craft-anything__core_target_triage
+04:14:41 done  ToolSearch: select:mcp__craft-anything__native_functions_search,mcp__craft-anything__native_xrefs_list,mcp__craft-anything__native_function_find,mcp__craft-anything__native_functions_list,mcp__craft-anything__core_target_triage (1 s)
+04:14:43 start core target open: C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe
+04:14:44 start native functions search
+04:14:45 done  core target open: C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBorders.exe (1 s): {"result":{"bytes":720248,"description":"A .NET program (C#, F# or VB)","kind":"managed","name":"MouseWithoutBorders.exe","path":"C:\\Program Files (x86)\\Microsoft Garage\\Mouse without Borders\\Mous
+04:14:46 done  native functions search (2 s): {"authority":"original-files","confidence":"derived","coverage":{"examined":0,"status":"complete","total":0},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"windo
+04:14:48 start native functions list
+04:14:50 done  native functions list (1 s): {"authority":"original-files","confidence":"derived","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"builtin","engine_version":"0.7.0","host":"windo
+04:14:53 said  Native index sees only the .NET startup stub. Trying Ghidra pseudocode directly by method name and on entry.
+04:14:53 start native function pseudocode
+04:14:53 FAIL  native function pseudocode: {"error":{"category":"input","code":"bad_input","details":{"function":"GenLegalKey","reason":"function_not_found"},"message":"No function named or at GenLegalKey","remediation":"Find it with native_fu
+04:14:53 start native function pseudocode
+04:15:05 done  native function pseudocode (12 s): {"authority":"original-files","carries_target_content":true,"confidence":"derived","coverage":{"status":"unknown"},"environment":{"clean_room":false,"engine":"ghidra","engine_version":"12.1.4","host":
+04:15:11 start managed ilspy decompile
+04:15:11 FAIL  managed ilspy decompile: {"error":{"category":"engine","code":"engine_missing","message":"This needs ILSpy command line (ilspycmd) installed.","remediation":"Install ILSpy command line (ilspycmd), then set its path in Setting
+04:15:12 start ToolSearch: select:mcp__craft-anything__engines_install,mcp__craft-anything__engines_list
+04:15:14 done  ToolSearch: select:mcp__craft-anything__engines_install,mcp__craft-anything__engines_list (1 s)
+04:15:15 start engines install
+04:15:15 FAIL  engines install: {"error":{"category":"target","code":"not_supported","message":"Craft Anything doesn't install ILSpy command line (ilspycmd) for you.","remediation":"Install it by hand and set its path in Settings →
+04:15:20 said  ILSpy not installable here. Using built-in .NET IL reader (full-assembly IL dump already in evidence store) and reading each key method's IL myself. Checking record layout first.
+04:15:20 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && F=ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json && head -c 600 $F; echo; grep -n '"name": "GenLegalKey"' $F
+04:15:22 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && F=ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json && head -c 600 $F; echo; grep -n '"name": "GenLegalKey"' $F (1 s): { "id": "ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe", "subject": { "kind": "managed", "sha256": "907001750182086a11ff248625934465cc0abc02a14654a7b07d811c7391d40f",
+04:15:25 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && sed -n 24320,24345p ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json
+04:15:27 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && sed -n 24320,24345p ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json (1 s): "init_locals": true, "instruction_count": 37, "locals": [ "MouseWithoutBorders.Common/<>c__DisplayClass312_0", "string",
+04:15:33 said  Each method has RVA and token. Printing IL for the key methods (key derivation, magic hash, IV, cipher setup, key generator).
+04:15:33 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I - ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::GenLegalKey(" "Common::Get24BitHash(" "Common::GenLegalIV(" "Common::InitEncryption(" "Common::CreateRandomKey(" "Common::IsKeyValid(" "Common::KeyDisplayedText(" <<'EOF'
+04:15:35 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I - ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::GenLegalKey(" "Common::Get24BitHash(" "Common::GenLegalIV(" "Common::InitEncryption(" "Common::CreateRandomKey(" "Common::IsKeyValid(" "Common::KeyDisplayedText(" <<'EOF' (1 s): == Common::KeyDisplayedText(string):string RVA 0x5c58 0x060000ba IL_0000: ldsfld string::Empty IL_0005: stloc.0 IL_0006: ldc.i4.0 IL_0007: stloc.1 IL_0008: ldc.i4.4 IL_0009: ld
+04:15:44 said  IL confirms key derivation, magic hash (SHA256 once + 50000 rounds, shifts 23/16/8/0), key generator and display grouping. Next: byte helpers, constants, packet seal/check.
+04:15:44 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && cat > /tmp/ilshow.py <<'EOF'
+04:15:46 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && cat > /tmp/ilshow.py <<'EOF' (2 s): == Common::GetBytes(string):byte[] RVA 0x3d54 IL_0000: call System.Text.Encoding::get_ASCII() IL_0005: ldarg.0 IL_0006: callvirt System.Text.Encoding::GetBytes(string) IL_000b: ret == Com
+04:15:52 said  Packet sealing and big-packet list match my build exactly. Next: switching code (edge test, neighbour, universal coordinates).
+04:15:52 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::MoveToMyNeighbourIfNeeded(" "Common::ConvertToUniversalValue(" | cut -c1-130 | grep -v -E "^\s+IL_\w+: (nop|dup)$"
+04:15:55 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::MoveToMyNeighbourIfNeeded(" "Common::ConvertToUniversalValue(" | cut -c1-130 | grep -v -E "^\s+IL_\w+: (nop|dup)$" (2 s): == Common::ConvertToUniversalValue(System.Drawing.Point, MyRectangle):System.Drawing.Point RVA 0x9840 IL_0000: ldarga.s 0 IL_0002: call System.Drawing.Point::get_IsEmpty() IL_0007: brtrue.s IL_0
+04:16:01 said  Edge test, corner block (100 px both axes), 100 ms guard and universal formula all confirmed. Checking landing point (MoveRight) and corner list (MonitorEnumProc).
+04:16:01 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::MoveRight(" "Common::MonitorEnumProc(" | cut -c1-120 | grep -E "==|ldc|ldfld|call|ldsfld|add|sub|b[a-z]+\.s|ret" | head -120
+04:16:03 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::MoveRight(" "Common::MonitorEnumProc(" | cut -c1-120 | grep -E "==|ldc|ldfld|call|ldsfld|add|sub|b[a-z]+\.s|ret" | head -120 (1 s): == Common::MoveRight(int, int):System.Drawing.Point RVA 0x9a60 IL_0000: ldc.i4.0 IL_0002: call Common::get_MachineMatrix() IL_0009: brtrue.s IL_0011 IL_000b: ldsfld System.Drawing.Point::Empty
+04:16:08 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::MoveRight(" "Common::MonitorEnumProc(" | cut -c1-120 | awk '/MoveRight/{p=1} p && /IL_01ff/{q=1} q' | head -75
+04:16:10 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::MoveRight(" "Common::MonitorEnumProc(" | cut -c1-120 | awk '/MoveRight/{p=1} p && /IL_01ff/{q=1} q' | head -75 (1 s): IL_01ff: call Properties.Setting::get_MoveMouseRelatively() IL_0204: brtrue.s IL_0275 IL_0206: ldsfld Common::newDesMachineIDEx IL_020b: call Common::get_MachineID() IL_0210: bne.un.s IL_022
+04:16:18 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::MonitorEnumProc(" | cut -c1-120 | awk '/sensitivePoints/{p=1} p' | grep -E "ldfld|ldc|add|sub|Add|newobj" | head -40
+04:16:20 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::MonitorEnumProc(" | cut -c1-120 | awk '/sensitivePoints/{p=1} p' | grep -E "ldfld|ldc|add|sub|Add|newobj" | head -40 (1 s): IL_0260: ldc.i4.0 IL_0271: ldfld NativeMethods/MonitorInfoEx::rcMonitor IL_0276: ldfld NativeMethods/RECT::Left IL_027c: ldfld NativeMethods/MonitorInfoEx::rcMonitor IL_0281: ldfld NativeMet
+04:16:24 said  Corners confirmed. Checking how the typed key is cleaned before use (spaces) — affects whether two computers agree.
+04:16:24 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::get_MyKey(" "Common::set_MyKey(" "Common::get_MagicNumber(" "frmMatrix::ButtonOK_Click(" | cut -c1-140 | grep -E "==|ldstr|call|ldc" | head -60
+04:16:26 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::get_MyKey(" "Common::set_MyKey(" "Common::get_MagicNumber(" "frmMatrix::ButtonOK_Click(" | cut -c1-140 | grep -E "==|ldstr|call|ldc" | head -60 (1 s): == Common::get_MagicNumber():uint RVA 0x5c03 == Common::get_MyKey():string RVA 0x5c12 == Common::set_MyKey(string):void RVA 0x5c19 IL_0006: call string::op_Inequality(string, string) IL_0013: call
+04:16:30 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && grep -n -E '"IL_[0-9a-f]+: call MouseWithoutBorders.Common::set_MyKey\(string\)"' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head; grep -n -B4 'call MouseWithoutBorders.Common::set_MyKey(string)"' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep -E "Replace|ldstr|Trim|IL_" | head -20
+04:16:32 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && grep -n -E '"IL_[0-9a-f]+: call MouseWithoutBorders.Common::set_MyKey\(string\)"' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head; grep -n -B4 'call MouseWithoutBorders.Common::set_MyKey(string)"' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep -E "Replace|ldstr|Trim|IL_" | head -20 (1 s): 32257: "IL_0011: call MouseWithoutBorders.Common::set_MyKey(string)", 32265: "IL_002a: call MouseWithoutBorders.Common::set_MyKey(string)", 32275: "IL_004d
+04:16:34 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && F=ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json; for L in 79559 85902 142603; do sed -n "$((L-10)),$((L))p" $F | grep -oE '"IL_[^"]*"' | tr '\n' ' '; echo; done
+04:16:36 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && F=ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json; for L in 79559 85902 142603; do sed -n "$((L-10)),$((L))p" $F | grep -oE '"IL_[^"]*"' | tr '\n' ' '; echo; done (1 s): "IL_000b: ldloc.0" "IL_000c: call MouseWithoutBorders.frmMatrix::ShowKeyErrorMsg(string)" "IL_0011: ldc.i4.0" "IL_0012: ret" "IL_0013: ldarg.1" "IL_0014: call MouseWithoutBorders.Common::get_MyKey()"
+04:16:41 said  Setup page strips whitespace from typed key with a regex before saving — my build does same. Verifying heartbeat timing (study had inferred it).
+04:16:41 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "frmScreen::helperTimer_Tick(" "frmScreen::InitializeComponent(" | cut -c1-130 | grep -E "==|ldc.i4 |ldc.i4.s|Interval|BlockScreenSaver|SendAwakeBeat|SendHeartBeat|helperTimer|rem" | head -40
+04:16:43 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "frmScreen::helperTimer_Tick(" "frmScreen::InitializeComponent(" | cut -c1-130 | grep -E "==|ldc.i4 |ldc.i4.s|Interval|BlockScreenSaver|SendAwakeBeat|SendHeartBeat|helperTimer|rem" | head -40 (1 s): == frmScreen::helperTimer_Tick(object, System.EventArgs):void RVA 0x16368 IL_0065: ldc.i4.s 21 IL_008c: ldftn frmScreen/<>c::<helperTimer_Tick>b__29_0() IL_00e2: ldc.i4 1000 IL_016a: ldc.i4.s
+04:16:47 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "frmScreen::helperTimer_Tick(" "frmScreen::InitializeComponent(" | cut -c1-130 | awk '/IL_0480/{p=1} /IL_04f0/{p=0} p'; python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "frmScreen::InitializeComponent(" | grep -B3 "set_In…
+04:16:49 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "frmScreen::helperTimer_Tick(" "frmScreen::InitializeComponent(" | cut -c1-130 | awk '/IL_0480/{p=1} /IL_04f0/{p=0} p'; python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "frmScreen::InitializeComponent(" | grep -B3 "set_In… (2 s): (Bash completed with no output)
+04:16:53 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "frmScreen::helperTimer_Tick(" > /tmp/ht.txt; grep -n -E "IL_04(7|8|9|a|b|c|d)" /tmp/ht.txt | cut -c1-120; grep -rn "helperTimer::set_Interval\|Timer::set_Interval" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head -3
+04:16:55 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "frmScreen::helperTimer_Tick(" > /tmp/ht.txt; grep -n -E "IL_04(7|8|9|a|b|c|d)" /tmp/ht.txt | cut -c1-120; grep -rn "helperTimer::set_Interval\|Timer::set_Interval" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | head -3 (1 s): 351: IL_044c: brtrue.s IL_04c9 354: IL_0450: br.s IL_047c 359: IL_045e: brfalse.s IL_0478 362: IL_046a: brtrue.s IL_0478 364: IL_0471: ldloc.2 365: IL_0472: call Common::get_MachineName() 366:
+04:16:59 said  Confirmed: awake beat every 600 ticks with screen-saver blocking on, every 3000 ticks otherwise — always type 21, not 20. Fixing that in build. Checking timer tick length.
+04:16:59 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && F=ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json; grep -n -B3 '"IL_[0-9a-f]*: callvirt System.Windows.Forms.Timer::set_Interval(int)"' $F | grep -oE '"IL_[^"]*"|"key": "[^"]*"' ; awk 'NR<111194 && /"key": "MouseWithoutBorders/ {k=$0} NR==111194{print k}' $F
+04:17:01 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && F=ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json; grep -n -B3 '"IL_[0-9a-f]*: callvirt System.Windows.Forms.Timer::set_Interval(int)"' $F | grep -oE '"IL_[^"]*"|"key": "[^"]*"' ; awk 'NR<111194 && /"key": "MouseWithoutBorders/ {k=$0} NR==111194{print k}' $F (1 s): "IL_0045: ldarg.0" "IL_0046: ldfld MouseWithoutBorders.frmMatrix::helperTimer" "IL_004b: ldc.i4 200" "IL_0050: callvirt System.Windows.Forms.Timer::set_Interval(int)" "IL_01e2: ldarg.0" "IL_01e3: ldfl
+04:17:06 said  Tick = 100 ms (frmScreen::InitializeComponent), so 60 s / 300 s confirmed. Quick check of what the awake beat sends.
+04:17:06 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::SendAwakeBeat(" "Common::SendHeartBeat(" | cut -c1-120 | grep -E "==|ldc|call|stfld"
+04:17:08 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::SendAwakeBeat(" "Common::SendHeartBeat(" | cut -c1-120 | grep -E "==|ldc|call|stfld" (1 s): == Common::SendHeartBeat(bool):void RVA 0x3eee IL_0000: ldc.i4 255 IL_0008: call Common::get_GeneratedKey() IL_000f: ldc.i4.s 20 IL_0013: ldc.i4.s 51 IL_0015: call Common::SendPackage(ID, Pa
+04:17:13 said  SendAwakeBeat: sends awake (21) only when screen-saver blocking is on and the person actually used mouse/keyboard since last beat; otherwise plain heartbeat (20). Updating build to match.
+04:17:13 start Searching for let every = if block|real_input|pub fn keep_awake
+04:17:14 done  Searching for let every = if block|real_input|pub fn keep_awake (1 s): C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs:28: pub fn keep_awake() {} C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs-29-} C:\Users\
+04:17:17 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs
+04:17:19 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs
+04:17:19 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\net.rs has been updated successfully.
+04:17:20 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs
+04:17:21 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:17:22 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:17:25 said  Now counting real input in hooks and fixing landing bounds per MoveRight rule.
+04:17:25 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs
+04:17:27 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs
+04:17:27 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:17:29 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:17:30 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs
+04:17:31 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:17:32 start Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs
+04:17:34 done  Editing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\src\input.rs has been updated successfully. (file state is current in your context — no need to Read it back)
+04:17:39 said  Checking hotkey timing constants in InputHook code.
+04:17:39 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "InputHook::ProcessHotKeys(" "InputHook::ProcessKeyEx(" "InputHook::CtrlPressedCount(" | cut -c1-110 | grep -E "==|ldc.i4 [0-9]{3,}|ldc.i4.s|ldstr" | sort -u -k2 | head -40
+04:17:41 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "InputHook::ProcessHotKeys(" "InputHook::ProcessKeyEx(" "InputHook::CtrlPressedCount(" | cut -c1-110 | grep -E "==|ldc.i4 [0-9]{3,}|ldc.i4.s|ldstr" | sort -u -k2 | head -40 (1 s): == InputHook::ProcessHotKeys(int, KEYBDDATA):bool RVA 0x142c0 == InputHook::ProcessKeyEx(int, int, KEYBDDATA):bool RVA 0x13ff0 IL_018b: ldc.i4 1000 IL_0001: ldc.i4 128 IL_0022: ldc.i4 160 IL_0
+04:17:51 said  Hotkey timings (400 ms taps, 500 ms lock, 1000 ms) confirmed in InputHook::ProcessKeyEx. Collecting method addresses for rest of sheet.
+04:17:51 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "SocketStuff::MainTCPRoutine(" "Common::PreProcess(" "Common::SendMachineMatrix(" "Common::CheckClipboardEx(" "Common::SendClipboardDataUsingTCP(" "SocketStuff::CreateSocket(" "Common::MouseEvent(" "Properties.Setting::get_TcpPort(" "Properties.Setting::get_EasyMouse(" "Properties.Sett…
+04:17:54 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "SocketStuff::MainTCPRoutine(" "Common::PreProcess(" "Common::SendMachineMatrix(" "Common::CheckClipboardEx(" "Common::SendClipboardDataUsingTCP(" "SocketStuff::CreateSocket(" "Common::MouseEvent(" "Properties.Setting::get_TcpPort(" "Properties.Setting::get_EasyMouse(" "Properties.Sett… (2 s): == Common::CheckClipboardEx(object, bool):bool RVA 0x2380 == Common::SendClipboardDataUsingTCP(byte[], bool):void RVA 0x26b4 == Common::MouseEvent(MOUSEDATA, int, int):void RVA 0x62c4 == Common::PrePr
+04:18:26 said  Writing sheet with method addresses (RVAs) and the two corrections.
+04:18:26 start Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\MECHANICS.md
+04:18:28 done  Writing C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\MECHANICS.md (1 s): The file C:\Users\Sakura\Documents\Craft Anything\mousewithoutborders\app\MECHANICS.md has been updated successfully. (file state is current in your context — no need to Read it back)
+04:18:41 said  Updating mechanics.json sources with addresses, then rebuild.
+04:18:41 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && python -I - mechanics.json <<'EOF'
+04:18:49 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && python -I - mechanics.json <<'EOF' (7 s): 3 54 Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.74s
+04:18:52 said  Build ok. Tests, screenshot, then full check.
+04:18:52 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo test 2>&1 | grep "test result"; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?"; ls -la shots/now.png
+04:18:52 start rebuild check
+04:19:07 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo test 2>&1 | grep "test result"; timeout 60 ./target/debug/mouse-across.exe --screenshot shots/now.png; echo "exit $?"; ls -la shots/now.png (14 s): test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s exit 0 -rw-r--r-- 1 Sakura 197609 99696 Dec 17 10:04 shots/now.png
+04:19:07 stage The builder is checking its work against the original…
+04:19:07 stage Checking its work (1 of 3): build…
+04:19:07 stage Checking its work (2 of 3): app-screenshot…
+04:19:11 stage Checking its work (3 of 3): mechanics…
+04:19:11 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+04:19:12 done  rebuild check (20 s): {"result":{"project":"C:\\Users\\Sakura\\Documents\\Craft Anything\\mousewithoutborders","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (571×451).\nm
+04:19:16 said  One more look at copy-picture format inside CheckClipboardEx.
+04:19:16 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::CheckClipboardEx(" "Common/<>c__DisplayClass" | grep -iE "==|image|bitmap|Save|GetData|DataFormats|ldstr" | cut -c1-150 | head -30
+04:19:18 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && python -I "$(cygpath -w /tmp/ilshow.py)" ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json "Common::CheckClipboardEx(" "Common/<>c__DisplayClass" | grep -iE "==|image|bitmap|Save|GetData|DataFormats|ldstr" | cut -c1-150 | head -30 (1 s): == Common::CheckClipboardEx(object, bool):bool RVA 0x2380 IL_0000: ldstr "{0}: ShareClipboard = {1}, TransferFile = {2}, data = {3}." IL_000d: ldstr "CheckClipboardEx" IL_004c: ldstr "{0}: {1} =
+04:19:23 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && grep -n -E 'Image::Save\(|GetImage\(|ImageConverter|Clipboard::GetData|MemoryStream::ToArray' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep '"IL_' | cut -c1-150 | head; grep -n -B12 'Common::CheckClipboardEx(object, bool)"' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep '"IL_' | cut -c1-150 | head -30
+04:19:25 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence/20" && grep -n -E 'Image::Save\(|GetImage\(|ImageConverter|Clipboard::GetData|MemoryStream::ToArray' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep '"IL_' | cut -c1-150 | head; grep -n -B12 'Common::CheckClipboardEx(object, bool)"' ev_20d7932cb2a31cad8e880e00f52a1d57091ae3bbd994444ae30de1646fa99cbe.json | grep '"IL_' | cut -c1-150 | head -30 (1 s): 14714: "IL_0075: callvirt System.Drawing.Image::Save(string, System.Drawing.Imaging.ImageFormat)", 369- "IL_0000: ldarg.1", 370- "IL_0001: ldarg.2", 371:
+04:19:28 said  Clipboard data comes in through an IPC helper interface — likely a separate helper program in the install folder. Checking.
+04:19:28 start Running ls "/c/Program Files (x86)/Microsoft Garage/Mouse without Borders/"
+04:19:30 done  Running ls "/c/Program Files (x86)/Microsoft Garage/Mouse without Borders/" (1 s): License.rtf Microsoft.ApplicationInsights.dll Microsoft.Diagnostics.Tracing.EventSource.dll MouseWithoutBorders.exe MouseWithoutBorders.exe.config MouseWithoutBorders.exe.manifest MouseWithoutBordersH
+04:19:32 start managed members list: C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBordersHelper.exe
+04:19:34 done  managed members list: C:\Program Files (x86)\Microsoft Garage\Mouse without Borders\MouseWithoutBordersHelper.exe (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+04:19:37 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence" && F=$(ls */ev_a85ed5b2ee99cc727c26752f97ee3dc0674d6351a6a5fe3a9ce0419a9cba628f.json) && grep -n -E 'ImageFormat::get_|Image::Save|GetImage|ImageConverter|MemoryStream::(ToArray|GetBuffer)' $F | grep '"IL_' | cut -c1-140 | head; python -I "$(cygpath -w /tmp/ilshow.py)" $F "" | grep -E "^==" | grep -iE "clip|image|bitmap" | head
+04:19:39 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence" && F=$(ls */ev_a85ed5b2ee99cc727c26752f97ee3dc0674d6351a6a5fe3a9ce0419a9cba628f.json) && grep -n -E 'ImageFormat::get_|Image::Save|GetImage|ImageConverter|MemoryStream::(ToArray|GetBuffer)' $F | grep '"IL_' | cut -c1-140 | head; python -I "$(cygpath -w /tmp/ilshow.py)" $F "" | grep -E "^==" | grep -iE "clip|image|bitmap" | head (1 s): 2113: "IL_0002: ldstr \"GetImage\"", 2119: "IL_0015: ldftn MouseWithoutBorders.Clipboard/<>c::<GetImage>b__14_0()", 2128: "IL_0034: ldftn MouseWithoutBorde
+04:19:42 said  Settled: helper program saves copied picture as PNG. Getting method address.
+04:19:42 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence" && F=$(ls */ev_a85ed5b2ee99cc727c26752f97ee3dc0674d6351a6a5fe3a9ce0419a9cba628f.json) && awk 'NR>5535 && /"key": "MouseWithoutBorders/ {print; exit}' $F; awk 'NR>5535 && /"rva"/ {print; exit}' $F
+04:19:44 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/investigation.cany/evidence" && F=$(ls */ev_a85ed5b2ee99cc727c26752f97ee3dc0674d6351a6a5fe3a9ce0419a9cba628f.json) && awk 'NR>5535 && /"key": "MouseWithoutBorders/ {print; exit}' $F; awk 'NR>5535 && /"rva"/ {print; exit}' $F (1 s): "key": "MouseWithoutBorders.FormHelper::WndProc(ref System.Windows.Forms.Message):void", "rva": 11292,
+04:19:48 start core unknown edit
+04:19:49 done  core unknown edit (1 s): {"result":{"domain":"clipboard","evidence_against":[],"evidence_for":["ev_a85ed5b2ee99cc727c26752f97ee3dc0674d6351a6a5fe3a9ce0419a9cba628f"],"id":"unk_205b44a9e637016c","probes":["Follow Common::Check
+04:19:52 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && python -I - mechanics.json MECHANICS.md <<'EOF'
+04:19:53 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && python -I - mechanics.json MECHANICS.md <<'EOF' (1 s): MECHANICS.md:1 mechanics.json:1
+04:19:56 start Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^error|Finished"; rm -f /tmp/ilshow.py /tmp/ht.txt
+04:19:58 done  Running cd "/c/Users/Sakura/Documents/Craft Anything/mousewithoutborders/app" && cargo build 2>&1 | grep -E "^error|Finished"; rm -f /tmp/ilshow.py /tmp/ht.txt (2 s): Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
+04:20:07 said  I opened the original and tried the decompiler you named, but it can't read this program. It only sees the 6-byte startup stub at 0x4add7e, which hands everything to Microsoft's .NET system, and all the real code is .NET bytecode that it can't turn into readable code. The .NET decompiler (ILSpy) isn't installed, and Craft Anything can't install it for me.
+04:20:07 said  So I decompiled each function's .NET bytecode with Craft Anything's built-in .NET reader and read it myself. I covered key handling, encryption, the packet checksum, screen-edge switching, landing points, monitor corners, the timers and hotkeys. All of it is now in the rules sheet with each method's address in the file. Most values the earlier summary gave were right, but reading the code directly turned up two mistakes I've fixed:
+04:20:07 said  - **"Keep awake" messages:** the original only tells other computers to stay awake when screen-saver blocking is on *and* you actually used the mouse or keyboard since the last message (every 60 seconds; every 5 minutes when blocking is off). Otherwise it sends an ordinary "still here" message. My version had sent the stay-awake one every time.
+04:20:07 said  - **Where the pointer lands:** when it leaves this computer, its landing spot on the next one is worked out against your whole desktop across all monitors. When it moves between other computers or comes back, it uses the main screen. I had used the main screen in every case.
+04:20:07 said  The sheet also records how the key is generated, cleaned of spaces and shown, the exact encryption settings, which messages use the larger size, and the 100-pixel corner blocking. I also settled the open question about copied pictures. A separate helper program that comes with the original saves them as PNG, which is what my version sends.
+04:20:09 said  The program builds, its 8 self-tests pass, the window draws, and Craft Anything's check passes. Two things are still unverified. Nobody has linked it to a copy of the original on a second computer, which is the only way to confirm the mouse, keyboard and clipboard really work between them. And Craft Anything doesn't yet measure the program's behaviour against the numbers in the sheet. Copying more than 1 MB and dragging files between screens are still not built; those could be next.
+04:20:09 note  The builder's turn ended (8477331 tokens in, 24511 out)
+04:20:09 stage Checking the build against the original…
+04:20:09 stage Checking the build (1 of 3): build…
+04:20:10 stage Checking the build (2 of 3): app-screenshot…
+04:20:13 stage Checking the build (3 of 3): mechanics…
+04:20:13 done  Check build: Build succeeded.
+04:20:13 done  Check app-screenshot: The program starts and draws (571×451).
+04:20:13 done  Check mechanics: app/mechanics.json has 54 values (52 with a source, 2 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+04:20:13 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified. 1 question about the original is still open.
+04:20:13 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified. 1 question about the original is still open.

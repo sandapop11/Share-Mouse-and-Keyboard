@@ -1,0 +1,57 @@
+// Mouse Across: share one mouse and keyboard between up to four computers.
+// Behaviour follows the rule sheet in MECHANICS.md (rebuilt from the original's code).
+
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod app;
+mod crypto;
+mod input;
+mod net;
+mod protocol;
+mod settings;
+mod switching;
+
+use std::path::PathBuf;
+
+fn main() -> eframe::Result<()> {
+    let mut screenshot: Option<PathBuf> = None;
+    let mut args = std::env::args().skip(1);
+    while let Some(a) = args.next() {
+        if a == "--screenshot" {
+            screenshot = args.next().map(PathBuf::from);
+        }
+    }
+
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_title("Mouse Across")
+        .with_inner_size([app::WINDOW_W, app::WINDOW_H])
+        .with_min_inner_size([620.0, 460.0]);
+    if screenshot.is_some() {
+        viewport = viewport.with_active(false);
+        #[cfg(windows)]
+        {
+            viewport = viewport.with_window_level(egui::WindowLevel::AlwaysOnBottom);
+        }
+    }
+
+    #[allow(unused_mut)]
+    let mut options = eframe::NativeOptions {
+        viewport,
+        run_and_return: true,
+        ..Default::default()
+    };
+    #[cfg(target_os = "macos")]
+    if screenshot.is_some() {
+        options.event_loop_builder = Some(Box::new(|b| {
+            use winit::platform::macos::EventLoopBuilderExtMacOS;
+            b.with_activate_ignoring_other_apps(false);
+        }));
+    }
+
+    let shot = screenshot.clone();
+    eframe::run_native(
+        "Mouse Across",
+        options,
+        Box::new(move |cc| Ok(Box::new(app::MouseAcross::new(cc, shot)))),
+    )
+}

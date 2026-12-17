@@ -1,0 +1,354 @@
+{
+ "version": 1,
+ "values": [
+  {
+   "name": "base TCP port",
+   "group": "network",
+   "value": 15100,
+   "source": "Setting::get_TcpPort @0x1fdfc"
+  },
+  {
+   "name": "input channel port offset",
+   "group": "network",
+   "value": 1,
+   "source": "SocketStuff::CreateSocket @0x1cc34"
+  },
+  {
+   "name": "handshake repeats",
+   "group": "network",
+   "value": 10,
+   "source": "SocketStuff::MainTCPRoutine @0x1d770"
+  },
+  {
+   "name": "untrusted packet limit",
+   "group": "network",
+   "value": 10,
+   "source": "SocketStuff::MainTCPRoutine @0x1d770"
+  },
+  {
+   "name": "connect retry",
+   "group": "network",
+   "value": 1000,
+   "unit": "ms",
+   "source": "SocketStuff::StartNewTcpClientThread @0x1d6d4"
+  },
+  {
+   "name": "connect give-up",
+   "group": "network",
+   "value": 30000,
+   "unit": "ms",
+   "source": "SocketStuff::StartNewTcpClientThread @0x1d6d4"
+  },
+  {
+   "name": "reconnect pause",
+   "group": "network",
+   "value": 10000,
+   "unit": "ms",
+   "estimated": true
+  },
+  {
+   "name": "send timeout",
+   "group": "network",
+   "value": 500,
+   "unit": "ms",
+   "source": "SocketStuff::MainTCPRoutine @0x1d770"
+  },
+  {
+   "name": "heartbeat with screen saver block",
+   "group": "network",
+   "value": 60,
+   "unit": "s",
+   "source": "frmScreen::helperTimer_Tick @0x16368 (600 x 100 ms)"
+  },
+  {
+   "name": "heartbeat otherwise",
+   "group": "network",
+   "value": 300,
+   "unit": "s",
+   "source": "frmScreen::helperTimer_Tick @0x16368 (3000 x 100 ms)"
+  },
+  {
+   "name": "duplicate packet window",
+   "group": "network",
+   "value": 50,
+   "source": "Common::PreProcess @0x8c78"
+  },
+  {
+   "name": "small packet size",
+   "group": "protocol",
+   "value": 32,
+   "unit": "bytes",
+   "source": "DATA::get_IsBigPackage @0xbbe8"
+  },
+  {
+   "name": "big packet size",
+   "group": "protocol",
+   "value": 64,
+   "unit": "bytes",
+   "source": "DATA::get_IsBigPackage @0xbbe8"
+  },
+  {
+   "name": "machine name length",
+   "group": "protocol",
+   "value": 32,
+   "unit": "chars",
+   "source": "DATA::set_MachineName"
+  },
+  {
+   "name": "cipher",
+   "group": "security",
+   "value": "AES-256-CBC, zero padding",
+   "source": "Common::InitEncryption @0x5cc4"
+  },
+  {
+   "name": "key derivation rounds",
+   "group": "security",
+   "value": 50000,
+   "source": "Common::GenLegalKey @0x5d3c"
+  },
+  {
+   "name": "key derivation salt",
+   "group": "security",
+   "value": "UTF-16LE 18446744073709551615",
+   "source": "Common::GenLegalKey @0x5d3c"
+  },
+  {
+   "name": "key derivation hash",
+   "group": "security",
+   "value": "HMAC-SHA1",
+   "source": "Common::GenLegalKey @0x5d3c (Rfc2898DeriveBytes 3-arg overload)"
+  },
+  {
+   "name": "IV",
+   "group": "security",
+   "value": "1844674407370955",
+   "source": "Common::GenLegalIV @0x5dc0"
+  },
+  {
+   "name": "random preamble",
+   "group": "security",
+   "value": 16,
+   "unit": "bytes",
+   "source": "Common::SendOrReceiveARandomDataBlockPerInitialIV @0x54dc"
+  },
+  {
+   "name": "magic hash rounds",
+   "group": "security",
+   "value": 50000,
+   "source": "Common::Get24BitHash @0x5e68"
+  },
+  {
+   "name": "minimum key length",
+   "group": "security",
+   "value": 16,
+   "unit": "chars",
+   "source": "Common::IsKeyValid @0x607c"
+  },
+  {
+   "name": "key box max length",
+   "group": "security",
+   "value": 22,
+   "unit": "chars",
+   "source": "frmMatrix::InitializeComponent @0x1059c"
+  },
+  {
+   "name": "max machines",
+   "group": "layout",
+   "value": 4,
+   "source": "Common.MAX_MACHINE"
+  },
+  {
+   "name": "one row by default",
+   "group": "layout",
+   "value": true,
+   "source": "Setting::get_MatrixOneRow @0x1f37e"
+  },
+  {
+   "name": "wrap mouse default",
+   "group": "layout",
+   "value": false,
+   "source": "Setting::get_MatrixCircle"
+  },
+  {
+   "name": "min time between switches",
+   "group": "switching",
+   "value": 100,
+   "unit": "ms",
+   "source": "Common::MoveToMyNeighbourIfNeeded @0x98ac"
+  },
+  {
+   "name": "edge trigger distance",
+   "group": "switching",
+   "value": 1,
+   "unit": "px",
+   "source": "Common::MoveToMyNeighbourIfNeeded @0x98ac"
+  },
+  {
+   "name": "landing inset",
+   "group": "switching",
+   "value": 2,
+   "unit": "px",
+   "source": "Common::MoveRight @0x9a60"
+  },
+  {
+   "name": "corner block size",
+   "group": "switching",
+   "value": 100,
+   "unit": "px",
+   "source": "Common::MoveToMyNeighbourIfNeeded @0x98ac"
+  },
+  {
+   "name": "universal coordinate max",
+   "group": "switching",
+   "value": 65535,
+   "source": "Common::ConvertToUniversalValue @0x9840"
+  },
+  {
+   "name": "relative move offset",
+   "group": "switching",
+   "value": 100000,
+   "source": "Common.MOVE_MOUSE_RELATIVE"
+  },
+  {
+   "name": "easy mouse default",
+   "group": "switching",
+   "value": "Enable",
+   "source": "Setting::get_EasyMouse @0x1f410"
+  },
+  {
+   "name": "switch machine hotkey",
+   "group": "controls",
+   "value": "Ctrl+Alt+F1..F4",
+   "source": "Setting::get_HotKeySwitchMachine @0x1fc02"
+  },
+  {
+   "name": "lock hotkey",
+   "group": "controls",
+   "value": "Ctrl+Alt+L twice",
+   "source": "InputHook::ProcessKeyEx @0x13ff0"
+  },
+  {
+   "name": "lock double-press window",
+   "group": "controls",
+   "value": 500,
+   "unit": "ms",
+   "source": "InputHook::ProcessKeyEx @0x13ff0"
+  },
+  {
+   "name": "settings hotkey",
+   "group": "controls",
+   "value": "Ctrl+Alt+M",
+   "source": "Setting::get_HotKeyShowSettings"
+  },
+  {
+   "name": "reconnect hotkey",
+   "group": "controls",
+   "value": "Ctrl+Alt+R",
+   "source": "Setting::get_HotKeyReconnect"
+  },
+  {
+   "name": "exit hotkey",
+   "group": "controls",
+   "value": "Ctrl+Alt+Shift+Q",
+   "source": "Setting::get_HotKeyExitMM"
+  },
+  {
+   "name": "ctrl triple tap window",
+   "group": "controls",
+   "value": 400,
+   "unit": "ms",
+   "source": "InputHook::ProcessKeyEx @0x13ff0"
+  },
+  {
+   "name": "clipboard in-band limit",
+   "group": "clipboard",
+   "value": 1048576,
+   "unit": "bytes",
+   "source": "Common::SendClipboardDataUsingTCP @0x26b4"
+  },
+  {
+   "name": "clipboard chunk",
+   "group": "clipboard",
+   "value": 48,
+   "unit": "bytes",
+   "source": "Common::SendClipboardDataUsingTCP @0x26b4"
+  },
+  {
+   "name": "clipboard image format",
+   "group": "clipboard",
+   "value": "PNG",
+   "source": "MouseWithoutBordersHelper.exe FormHelper::WndProc @0x2c1c (Image.Save PNG)"
+  },
+  {
+   "name": "clipboard poll interval",
+   "group": "clipboard",
+   "value": 500,
+   "unit": "ms",
+   "estimated": true
+  },
+  {
+   "name": "settings window size",
+   "group": "window",
+   "value": "571x391",
+   "source": "frmMatrix::InitializeComponent @0x1059c"
+  },
+  {
+   "name": "page colour",
+   "group": "window",
+   "value": "#F6F5F2",
+   "source": "frmMatrix::InitializeComponent @0x1059c"
+  },
+  {
+   "name": "computer tile size",
+   "group": "window",
+   "value": 106,
+   "unit": "px",
+   "source": "Machine::InitializeComponent @0xd6e0"
+  },
+  {
+   "name": "beat type when active",
+   "group": "network",
+   "value": "awake 21 if Block Screen Saver and real input, else heartbeat 20",
+   "source": "Common::SendAwakeBeat @0x3fc0"
+  },
+  {
+   "name": "timer tick",
+   "group": "network",
+   "value": 100,
+   "unit": "ms",
+   "source": "frmScreen::InitializeComponent @0x17368"
+  },
+  {
+   "name": "landing bounds leaving this computer",
+   "group": "switching",
+   "value": "whole desktop",
+   "source": "Common::MoveRight @0x9a60"
+  },
+  {
+   "name": "landing bounds to this computer or remote to remote",
+   "group": "switching",
+   "value": "primary screen",
+   "source": "Common::MoveRight @0x9a60"
+  },
+  {
+   "name": "monitor corners",
+   "group": "switching",
+   "value": "LT, RT, RB, LB of every monitor",
+   "source": "Common::MonitorEnumProc @0xacb0"
+  },
+  {
+   "name": "key display group",
+   "group": "security",
+   "value": 4,
+   "unit": "chars",
+   "source": "Common::KeyDisplayedText @0x5c58"
+  },
+  {
+   "name": "new key length",
+   "group": "security",
+   "value": 16,
+   "unit": "chars",
+   "source": "Common::CreateRandomKey @0x5f90"
+  }
+ ]
+}

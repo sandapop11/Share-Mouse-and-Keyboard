@@ -1,0 +1,4 @@
+# This PC's bundled Rust MinGW tools are incomplete (crt2.o, dlltool); use the WinLibs MinGW-w64 install instead.
+[target.x86_64-pc-windows-gnu]
+linker = "C:/Users/Sakura/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/x86_64-w64-mingw32-gcc.exe"
+rustflags = ["-C", "link-self-contained=no", "-C", "dlltool=C:/Users/Sakura/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/dlltool.exe"]
