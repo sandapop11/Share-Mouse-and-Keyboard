@@ -4,7 +4,7 @@
 
 use crate::net::{Engine, MachineState};
 use crate::settings::{self, Settings};
-use crate::switching::EasyMouse;
+use crate::switching::{EasyMouse, Layout};
 use egui::{Color32, CornerRadius, Pos2, Rect, RichText, Sense, Stroke, Vec2};
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -16,6 +16,9 @@ const PAGE_BG: Color32 = Color32::from_rgb(246, 245, 242);
 const CONTROL_BG: Color32 = Color32::from_rgb(240, 240, 240);
 const ACCENT: Color32 = Color32::from_rgb(0, 120, 215);
 const TILE: f32 = 106.0;
+/// Vertical layout: size of one computer's row.
+const ROW_W: f32 = 320.0;
+const ROW_STEP: f32 = 54.0;
 
 #[derive(PartialEq, Clone, Copy)]
 enum Tab {
@@ -100,6 +103,9 @@ impl ShareMouse {
         }
         self.edit.set_key(&key);
         self.edit.first_run = false;
+        if !self.edit.same_matrix(&self.saved) {
+            self.edit.touch_matrix();
+        }
         self.edit.save();
         self.saved = self.edit.clone();
         self.engine.apply(self.edit.clone());
@@ -304,25 +310,36 @@ impl ShareMouse {
             " Computer Matrix  - Drag and drop computer thumbnails below to match computer \
              physical layout. Check the box next to each computer thumbnail to type in computer name.",
             |ui| {
-                self.matrix(ui);
                 ui.horizontal(|ui| {
-                    let mut two = !self.edit.matrix_one_row;
-                    if ui.checkbox(&mut two, "Two Row").changed() {
-                        self.edit.matrix_one_row = !two;
+                    let mut layout = self.edit.layout();
+                    ui.label("Layout:");
+                    for (l, label, hint) in [
+                        (Layout::Horizontal, "Horizontal", "Side by side: cross the left or right screen edge"),
+                        (Layout::Vertical, "Vertical", "Stacked, 1 on top: cross the top or bottom screen edge"),
+                        (Layout::TwoRows, "Two rows", "Two by two: cross any screen edge"),
+                    ] {
+                        if ui.radio_value(&mut layout, l, label).on_hover_text(hint).changed() {
+                            self.edit.set_layout(l);
+                        }
                     }
                     ui.add_space(20.0);
                     if ui.link("Go through the setup experience").clicked() {
                         self.show_setup = true;
                     }
                 });
+                self.matrix(ui);
             },
         );
     }
 
     fn matrix(&mut self, ui: &mut egui::Ui) {
-        let one_row = self.edit.matrix_one_row;
+        let layout = self.edit.layout();
         let avail_w = ui.available_width();
-        let area_h = if one_row { 150.0 } else { 2.0 * (TILE + 2.0) + 20.0 };
+        let area_h = match layout {
+            Layout::Horizontal => 150.0,
+            Layout::Vertical => 4.0 * ROW_STEP + 8.0,
+            Layout::TwoRows => 2.0 * (TILE + 2.0) + 20.0,
+        };
         let (area, _) = ui.allocate_exact_size(Vec2::new(avail_w, area_h), Sense::hover());
         // Original: step w = (group width - 40) / 4; one row left = 22 + i*w; two rows use
         // a 2x2 block that starts one step in, rows TILE+2 apart.
@@ -331,12 +348,20 @@ impl ShareMouse {
         let states = self.engine.states();
         let mut rects = [Rect::NOTHING; 4];
         for i in 0..4 {
-            let (left, top) = if one_row {
-                (22.0 + i as f32 * w, 14.0)
-            } else {
-                (22.0 + w + (i % 2) as f32 * w, 6.0 + (i / 2) as f32 * (TILE + 2.0))
+            let (left, top, size) = match layout {
+                Layout::Horizontal => (22.0 + i as f32 * w, 14.0, Vec2::splat(TILE)),
+                Layout::Vertical => (
+                    (avail_w - ROW_W) / 2.0,
+                    6.0 + i as f32 * ROW_STEP,
+                    Vec2::new(ROW_W, ROW_STEP - 4.0),
+                ),
+                Layout::TwoRows => (
+                    22.0 + w + (i % 2) as f32 * w,
+                    6.0 + (i / 2) as f32 * (TILE + 2.0),
+                    Vec2::splat(TILE),
+                ),
             };
-            rects[i] = Rect::from_min_size(area.min + Vec2::new(left, top), Vec2::splat(TILE));
+            rects[i] = Rect::from_min_size(area.min + Vec2::new(left, top), size);
         }
         let pointer = ui.ctx().pointer_interact_pos();
         let mut drop_target = None;
@@ -399,17 +424,36 @@ impl ShareMouse {
         } else {
             " <-- not connected".to_string()
         };
+        // Square tile: status, name and screen stacked. Vertical layout: screen, name and
+        // status side by side, so four rows fit the window.
+        let at = |x: f32, y: f32, w: f32, h: f32| Rect::from_min_size(r.min + Vec2::new(x, y), Vec2::new(w, h));
+        let (status_pos, status_align, logo, cb_rect, nm_rect) = if self.edit.layout() == Layout::Vertical {
+            (
+                r.min + Vec2::new(232.0, 20.0),
+                egui::Align2::LEFT_CENTER,
+                at(4.0, 2.0, 60.0, 36.0),
+                at(82.0, 10.0, 18.0, 20.0),
+                at(100.0, 10.0, 124.0, 20.0),
+            )
+        } else {
+            (
+                Pos2::new(r.center().x, r.top() + 8.0),
+                egui::Align2::CENTER_CENTER,
+                at(18.0, 40.0, 70.0, 46.0),
+                at(0.0, 16.0, 18.0, 20.0),
+                at(18.0, 16.0, TILE - 18.0, 20.0),
+            )
+        };
         let p = ui.painter();
         // Status line (106x16)
         p.text(
-            Pos2::new(r.center().x, r.top() + 8.0),
-            egui::Align2::CENTER_CENTER,
+            status_pos,
+            status_align,
             status,
             egui::FontId::proportional(10.5),
             if connected || is_local { Color32::from_rgb(16, 124, 16) } else { Color32::DARK_GRAY },
         );
         // Logo area (106x54): a simple screen shape, green when reachable.
-        let logo = Rect::from_min_size(r.min + Vec2::new(18.0, 40.0), Vec2::new(70.0, 46.0));
         let screen_col = if name.is_empty() {
             Color32::from_rgb(210, 210, 210)
         } else if is_local || connected {
@@ -445,8 +489,6 @@ impl ShareMouse {
         let _ = resp;
 
         // Checkbox (15x14) + name box (106x20)
-        let cb_rect = Rect::from_min_size(r.min + Vec2::new(0.0, 16.0), Vec2::new(18.0, 20.0));
-        let nm_rect = Rect::from_min_size(r.min + Vec2::new(18.0, 16.0), Vec2::new(TILE - 18.0, 20.0));
         let mut ed = self.name_editable[i];
         if !is_local
             && ui

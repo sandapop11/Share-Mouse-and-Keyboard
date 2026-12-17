@@ -365,11 +365,11 @@ impl Engine {
     /// Neighbour of machine `from` in direction `dir`, per the layout rules.
     pub fn neighbour_of(&self, from: u32, dir: Dir) -> Option<Target> {
         let cur = self.slot_of(from)?;
-        let (one_row, circle, matrix) = {
+        let (layout, circle, matrix) = {
             let s = self.settings();
-            (s.matrix_one_row, s.matrix_circle, s.machine_matrix.clone())
+            (s.layout(), s.matrix_circle, s.machine_matrix.clone())
         };
-        let n = switching::neighbour(cur, dir, one_row, circle, |i| self.valid_slot(&matrix[i]))?;
+        let n = switching::neighbour(cur, dir, layout, circle, |i| self.valid_slot(&matrix[i]))?;
         self.slot_target(n)
     }
 
@@ -769,10 +769,9 @@ impl Engine {
             return;
         }
         let mut s = self.settings.write().unwrap();
-        let name = p.name().to_uppercase();
-        s.machine_matrix[slot - 1] = name;
-        s.matrix_circle = p.ty() & ty::MATRIX_SWAP_FLAG != 0;
-        s.matrix_one_row = p.ty() & ty::MATRIX_TWO_ROW_FLAG == 0;
+        if !merge_matrix(&mut s, p) {
+            return;
+        }
         if slot == 4 {
             s.save();
             *self.pending_settings.lock().unwrap() = Some(s.clone());
@@ -781,21 +780,9 @@ impl Engine {
         }
     }
 
-    /// One packet per slot: type 128 | flags, src = slot 1..4, des = ALL, name = slot name.
     pub fn send_matrix(&self) {
         let s = self.settings().clone();
-        let mut t = ty::MATRIX;
-        if s.matrix_circle {
-            t |= ty::MATRIX_SWAP_FLAG;
-        }
-        if !s.matrix_one_row {
-            t |= ty::MATRIX_TWO_ROW_FLAG;
-        }
-        for (i, n) in s.machine_matrix.iter().enumerate() {
-            let mut p = Packet::new(t);
-            p.set_src(i as u32 + 1);
-            p.set_des(ID_ALL);
-            p.set_name(n);
+        for p in matrix_packets(&s) {
             self.queue(p);
         }
     }
@@ -817,7 +804,7 @@ impl Engine {
     fn relative_edge_check(&self, controller: u32) {
         let Some((x, y)) = input::cursor_pos() else { return };
         let b = input::desktop_bounds();
-        let Some(dir) = switching::edge_hit(x, y, &b) else { return };
+        let Some(dir) = switching::edge_hit(x, y, &b, self.settings().layout()) else { return };
         if !self.can_jump() {
             return;
         }
@@ -993,4 +980,107 @@ fn chrono_like_now() -> String {
         .unwrap_or(0);
     let s = secs % 86_400;
     format!("{:02}:{:02}:{:02}", s / 3600, (s / 60) % 60, s % 60)
+}
+
+/// Word 0 of a layout packet from this app; the low bit is set for a vertical layout and
+/// word 1 holds the edit stamp. The original app leaves these words unused.
+const MATRIX_EXT: i32 = 0x534D_4C00;
+
+/// One packet per slot: type 128 | flags, src = slot 1..4, des = ALL, name = slot name.
+fn matrix_packets(s: &Settings) -> Vec<Packet> {
+    let mut t = ty::MATRIX;
+    if s.matrix_circle {
+        t |= ty::MATRIX_SWAP_FLAG;
+    }
+    if !s.matrix_one_row {
+        t |= ty::MATRIX_TWO_ROW_FLAG;
+    }
+    s.machine_matrix
+        .iter()
+        .enumerate()
+        .map(|(i, n)| {
+            let mut p = Packet::new(t);
+            p.set_src(i as u32 + 1);
+            p.set_des(ID_ALL);
+            p.set_word(0, MATRIX_EXT | s.matrix_vertical as i32);
+            p.set_word(1, s.matrix_stamp as i32);
+            p.set_name(n);
+            p
+        })
+        .collect()
+}
+
+/// Take over one slot of another computer's layout. False when ours is newer.
+/// The original app can't express "vertical", so its one-row layouts keep our direction.
+fn merge_matrix(s: &mut Settings, p: &Packet) -> bool {
+    let ext = p.word(0);
+    if ext & !1 == MATRIX_EXT {
+        let stamp = p.word(1) as u32;
+        if stamp < s.matrix_stamp {
+            return false;
+        }
+        s.matrix_stamp = stamp;
+        s.matrix_vertical = ext & 1 != 0;
+    } else {
+        s.touch_matrix();
+    }
+    s.machine_matrix[p.src() as usize - 1] = p.name().to_uppercase();
+    s.matrix_circle = p.ty() & ty::MATRIX_SWAP_FLAG != 0;
+    s.matrix_one_row = p.ty() & ty::MATRIX_TWO_ROW_FLAG == 0;
+    true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::switching::Layout;
+
+    fn layout(names: [&str; 4], l: Layout, stamp: u32) -> Settings {
+        let mut s = Settings { machine_matrix: names.map(String::from), matrix_stamp: stamp, ..Default::default() };
+        s.set_layout(l);
+        s
+    }
+
+    fn receive(to: &mut Settings, from: &Settings) {
+        for p in matrix_packets(from) {
+            merge_matrix(to, &p);
+        }
+    }
+
+    #[test]
+    fn every_layout_reaches_the_other_computer() {
+        for l in [Layout::Horizontal, Layout::Vertical, Layout::TwoRows] {
+            for before in [Layout::Horizontal, Layout::Vertical, Layout::TwoRows] {
+                let a = layout(["A", "B", "", ""], l, 20);
+                let mut b = layout(["B", "A", "", ""], before, 10);
+                receive(&mut b, &a);
+                assert!(b.same_matrix(&a), "{before:?} to {l:?}");
+            }
+        }
+    }
+
+    /// On linking, both sides send at once: both must end up with the newer layout.
+    #[test]
+    fn newest_layout_wins_when_both_send() {
+        let a = layout(["A", "B", "", ""], Layout::Vertical, 20);
+        let b = layout(["B", "A", "", ""], Layout::Horizontal, 10);
+        let (mut a2, mut b2) = (a.clone(), b.clone());
+        receive(&mut a2, &b);
+        receive(&mut b2, &a);
+        assert!(a2.same_matrix(&a) && b2.same_matrix(&a));
+    }
+
+    #[test]
+    fn original_app_one_row_keeps_vertical() {
+        let from = layout(["B", "A", "", ""], Layout::Horizontal, 0);
+        let mut s = layout(["A", "B", "", ""], Layout::Vertical, 20);
+        for mut p in matrix_packets(&from) {
+            p.set_word(0, 0);
+            p.set_word(1, 0);
+            assert!(merge_matrix(&mut s, &p));
+        }
+        assert_eq!(s.layout(), Layout::Vertical);
+        assert_eq!(s.machine_matrix, from.machine_matrix);
+        assert!(s.matrix_stamp > 20);
+    }
 }

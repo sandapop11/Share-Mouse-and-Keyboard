@@ -2,6 +2,7 @@
 //! (see MECHANICS.md). Stored as JSON in the user's app-data folder instead of the
 //! registry; the security key is protected with Windows DPAPI where available.
 
+use crate::switching::Layout;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
@@ -17,6 +18,11 @@ pub struct Settings {
     // Machine setup
     pub machine_matrix: [String; 4],
     pub matrix_one_row: bool,
+    /// With `matrix_one_row`: the row is a top-to-bottom stack.
+    pub matrix_vertical: bool,
+    /// When the layout was last edited (Unix seconds, always increasing). When computers
+    /// link, the newest layout wins.
+    pub matrix_stamp: u32,
     pub machine_id: u32,
     pub tcp_port: u16,
     /// Security key, DPAPI-protected and base64 encoded on disk.
@@ -61,6 +67,8 @@ impl Default for Settings {
         Self {
             machine_matrix: Default::default(),
             matrix_one_row: true,
+            matrix_vertical: false,
+            matrix_stamp: 0,
             machine_id: 0,
             tcp_port: DEFAULT_TCP_PORT,
             my_key_protected: String::new(),
@@ -139,6 +147,35 @@ impl Settings {
         if let Ok(j) = serde_json::to_vec_pretty(self) {
             let _ = std::fs::write(p, j);
         }
+    }
+
+    pub fn layout(&self) -> Layout {
+        match (self.matrix_one_row, self.matrix_vertical) {
+            (false, _) => Layout::TwoRows,
+            (true, true) => Layout::Vertical,
+            (true, false) => Layout::Horizontal,
+        }
+    }
+
+    pub fn set_layout(&mut self, l: Layout) {
+        self.matrix_one_row = l != Layout::TwoRows;
+        self.matrix_vertical = l == Layout::Vertical;
+    }
+
+    pub fn same_matrix(&self, o: &Settings) -> bool {
+        self.machine_matrix == o.machine_matrix
+            && self.layout() == o.layout()
+            && self.matrix_circle == o.matrix_circle
+    }
+
+    /// Mark the layout as edited now. Never goes backwards, even if another computer's
+    /// clock runs ahead.
+    pub fn touch_matrix(&mut self) {
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs() as u32)
+            .unwrap_or(0);
+        self.matrix_stamp = now.max(self.matrix_stamp.saturating_add(1));
     }
 
     pub fn key(&self) -> String {

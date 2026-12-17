@@ -31,6 +31,17 @@ pub enum Dir {
     Down,
 }
 
+/// How the four slots are arranged on the desk.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Layout {
+    /// Side by side: slot 1 leftmost.
+    Horizontal,
+    /// Stacked: slot 1 on top. Not in the original app.
+    Vertical,
+    /// Two by two: [0 1 / 2 3].
+    TwoRows,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub struct Rect {
     pub left: i32,
@@ -53,17 +64,27 @@ impl Rect {
 
 /// Edge test in the original order: left, right, top, bottom.
 /// Left: x < L+1, Right: x >= R-1, Top: y < T+1, Bottom: y >= B-1.
-pub fn edge_hit(x: i32, y: i32, b: &Rect) -> Option<Dir> {
-    if x < b.left + 1 {
+/// A vertical layout tests top and bottom first, so a pointer that slides along the
+/// side of the screen into a corner still switches.
+pub fn edge_hit(x: i32, y: i32, b: &Rect, layout: Layout) -> Option<Dir> {
+    let side = if x < b.left + 1 {
         Some(Dir::Left)
     } else if x >= b.right - 1 {
         Some(Dir::Right)
-    } else if y < b.top + 1 {
+    } else {
+        None
+    };
+    let end = if y < b.top + 1 {
         Some(Dir::Up)
     } else if y >= b.bottom - 1 {
         Some(Dir::Down)
     } else {
         None
+    };
+    if layout == Layout::Vertical {
+        end.or(side)
+    } else {
+        side.or(end)
     }
 }
 
@@ -83,38 +104,28 @@ pub fn near_corner(x: i32, y: i32, monitors: &[Rect]) -> bool {
 
 /// Which slot is next in direction `dir`.
 /// `valid(i)` says whether slot i holds a known, connected machine.
-/// One row: scan for the first valid slot, wrapping only when `circle` is on; up/down do nothing.
+/// Horizontal: scan for the first valid slot, wrapping only when `circle` is on; up/down do nothing.
+/// Vertical: the same scan with down/up in place of right/left; left/right do nothing.
 /// Two rows ([0 1 / 2 3]): fixed neighbours, wrapping only when `circle` is on.
 pub fn neighbour(
     current: usize,
     dir: Dir,
-    one_row: bool,
+    layout: Layout,
     circle: bool,
     valid: impl Fn(usize) -> bool,
 ) -> Option<usize> {
-    if one_row {
-        match dir {
-            Dir::Right => {
-                let after = (current + 1..SLOTS).find(|&i| valid(i));
-                after.or_else(|| {
-                    if circle {
-                        (0..current).find(|&i| valid(i))
-                    } else {
-                        None
-                    }
-                })
-            }
-            Dir::Left => {
-                let before = (0..current).rev().find(|&i| valid(i));
-                before.or_else(|| {
-                    if circle {
-                        (current + 1..SLOTS).rev().find(|&i| valid(i))
-                    } else {
-                        None
-                    }
-                })
-            }
-            Dir::Up | Dir::Down => None,
+    let forward = match (layout, dir) {
+        (Layout::Horizontal, Dir::Right) | (Layout::Vertical, Dir::Down) => Some(true),
+        (Layout::Horizontal, Dir::Left) | (Layout::Vertical, Dir::Up) => Some(false),
+        _ => None,
+    };
+    if layout != Layout::TwoRows {
+        if forward? {
+            let after = (current + 1..SLOTS).find(|&i| valid(i));
+            after.or_else(|| (0..current).find(|&i| circle && valid(i)))
+        } else {
+            let before = (0..current).rev().find(|&i| valid(i));
+            before.or_else(|| (current + 1..SLOTS).rev().find(|&i| circle && valid(i)))
         }
     } else {
         let (row, col) = (current / 2, current % 2);
@@ -221,21 +232,45 @@ mod tests {
     #[test]
     fn one_row_skips_empty_and_wraps() {
         let valid = |i: usize| i != 1;
-        assert_eq!(neighbour(0, Dir::Right, true, false, valid), Some(2));
-        assert_eq!(neighbour(3, Dir::Right, true, false, valid), None);
-        assert_eq!(neighbour(3, Dir::Right, true, true, valid), Some(0));
-        assert_eq!(neighbour(0, Dir::Left, true, true, valid), Some(3));
-        assert_eq!(neighbour(0, Dir::Up, true, true, valid), None);
+        assert_eq!(neighbour(0, Dir::Right, Layout::Horizontal, false, valid), Some(2));
+        assert_eq!(neighbour(3, Dir::Right, Layout::Horizontal, false, valid), None);
+        assert_eq!(neighbour(3, Dir::Right, Layout::Horizontal, true, valid), Some(0));
+        assert_eq!(neighbour(0, Dir::Left, Layout::Horizontal, true, valid), Some(3));
+        assert_eq!(neighbour(0, Dir::Up, Layout::Horizontal, true, valid), None);
     }
 
     #[test]
     fn two_rows() {
         let all = |_| true;
-        assert_eq!(neighbour(0, Dir::Right, false, false, all), Some(1));
-        assert_eq!(neighbour(1, Dir::Right, false, false, all), None);
-        assert_eq!(neighbour(1, Dir::Right, false, true, all), Some(0));
-        assert_eq!(neighbour(2, Dir::Up, false, false, all), Some(0));
-        assert_eq!(neighbour(0, Dir::Up, false, true, all), Some(2));
+        assert_eq!(neighbour(0, Dir::Right, Layout::TwoRows, false, all), Some(1));
+        assert_eq!(neighbour(1, Dir::Right, Layout::TwoRows, false, all), None);
+        assert_eq!(neighbour(1, Dir::Right, Layout::TwoRows, true, all), Some(0));
+        assert_eq!(neighbour(2, Dir::Up, Layout::TwoRows, false, all), Some(0));
+        assert_eq!(neighbour(0, Dir::Up, Layout::TwoRows, true, all), Some(2));
+    }
+
+    #[test]
+    fn vertical_skips_empty_and_wraps() {
+        let valid = |i: usize| i != 1;
+        let v = Layout::Vertical;
+        assert_eq!(neighbour(0, Dir::Down, v, false, valid), Some(2));
+        assert_eq!(neighbour(2, Dir::Up, v, false, valid), Some(0));
+        assert_eq!(neighbour(0, Dir::Up, v, false, valid), None);
+        assert_eq!(neighbour(3, Dir::Down, v, false, valid), None);
+        assert_eq!(neighbour(3, Dir::Down, v, true, valid), Some(0));
+        assert_eq!(neighbour(0, Dir::Up, v, true, valid), Some(3));
+        assert_eq!(neighbour(0, Dir::Right, v, true, valid), None);
+        assert_eq!(neighbour(2, Dir::Left, v, true, valid), None);
+    }
+
+    #[test]
+    fn corner_goes_the_way_the_layout_runs() {
+        let b = Rect { left: 0, top: 0, right: 1920, bottom: 1080 };
+        assert_eq!(edge_hit(0, 1079, &b, Layout::Vertical), Some(Dir::Down));
+        assert_eq!(edge_hit(1919, 0, &b, Layout::Vertical), Some(Dir::Up));
+        assert_eq!(edge_hit(0, 1079, &b, Layout::Horizontal), Some(Dir::Left));
+        assert_eq!(edge_hit(0, 1079, &b, Layout::TwoRows), Some(Dir::Left));
+        assert_eq!(edge_hit(900, 500, &b, Layout::Vertical), None);
     }
 
     #[test]

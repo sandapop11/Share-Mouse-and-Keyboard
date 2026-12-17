@@ -291,7 +291,7 @@ mod win {
     /// Edge test + neighbour lookup. Returns the target and landing point in `to_bounds`
     /// coordinates computed from `from_bounds`.
     fn try_jump(e: &Engine, from_id: u32, pt: (i32, i32), b: &Rect) -> Option<(Target, Dir)> {
-        let dir = switching::edge_hit(pt.0, pt.1, b)?;
+        let dir = switching::edge_hit(pt.0, pt.1, b, e.settings().layout())?;
         if !easy_mouse_allows(e) {
             return None;
         }
