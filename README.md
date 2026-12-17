@@ -23,7 +23,13 @@ Install ShareMouse on every computer you want to link.
 
 ### Windows
 
-There is no ready-made download for Windows yet, so build it once:
+1. Download **ShareMouse-windows.exe** from the [latest release](https://github.com/sandapop11/Share-Mouse-and-Keyboard/releases/latest).
+2. Open it. If Windows shows "Windows protected your PC", choose **More info > Run anyway**. The app isn't signed, so Windows doesn't know it.
+3. If Windows Firewall asks, allow access on **private networks**.
+
+The app is that single file, so keep it wherever you like.
+
+To build it yourself instead:
 
 1. Install [Git](https://git-scm.com/downloads) and [Rust](https://rustup.rs) (1.95 or later). If the Rust installer offers to install the Visual Studio C++ Build Tools, accept.
 2. In a new terminal, run:
@@ -35,9 +41,6 @@ There is no ready-made download for Windows yet, so build it once:
    ```
 
 3. Open `target\release\sharemouse.exe`.
-4. If Windows Firewall asks, allow access on **private networks**.
-
-The app is that single file. You can copy it to your other Windows computers instead of building it there.
 
 If the build runs out of memory, use `cargo build --release -j 2`.
 
@@ -45,8 +48,8 @@ If the build runs out of memory, use `cargo build --release -j 2`.
 
 Needs macOS 11 or later, on Apple Silicon or Intel.
 
-1. On GitHub, open **Actions** and choose the newest successful **Mac app** run.
-2. Under **Artifacts**, download **ShareMouse-mac** (you must be signed in to GitHub). Unzip it, and unzip the file inside too if there is one.
+1. Download **ShareMouse-mac.zip** from the [latest release](https://github.com/sandapop11/Share-Mouse-and-Keyboard/releases/latest).
+2. Unzip it.
 3. Move **ShareMouse** to **Applications** and open it. macOS blocks it, because it isn't signed with an Apple developer account.
 4. Open **System Settings > Privacy & Security**, scroll down and choose **Open Anyway**.
 5. Allow access to the **local network** when asked.
@@ -145,11 +148,19 @@ cargo test     # run the tests
 | `app/src/settings.rs` | Settings and key storage |
 | `app/mac/` | Packaging for the Mac |
 | `app/MECHANICS.md` | How the original works, and the rules this version follows |
-| `.github/workflows/mac.yml` | Tests and builds the Mac app on every push |
+| `.github/workflows/build.yml` | Tests and builds both apps on every push, and publishes releases |
+
+### Publish a release
+
+1. Raise `version` in `app/Cargo.toml`.
+2. Run `cargo build` once, so that `Cargo.lock` gets the new version too.
+3. Commit both files and push to `main`.
+
+GitHub then tests and builds both apps. If everything passes, they appear under **Releases**. Nothing is published when that version already has a release.
 
 Settings are stored in `%APPDATA%\ShareMouse` on Windows and `~/Library/Application Support/ShareMouse` on a Mac.
 
-`app/.cargo/config.toml` contains paths from one developer's PC. It only matters if you build with the `x86_64-pc-windows-gnu` version of Rust: change the paths to your own MinGW-w64 there. The standard Rust for Windows (MSVC) ignores it.
+`app/.cargo/config.toml` contains paths from one developer's PC. They only matter if you build with the `x86_64-pc-windows-gnu` version of Rust: change the paths to your own MinGW-w64 there. The standard Rust for Windows (MSVC) ignores those paths.
 
 ## About
 

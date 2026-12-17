@@ -1382,7 +1382,7 @@ mod tests {
 }
 
 /// Runs the packaged app on a real Mac desktop and links to it as a second computer.
-/// Started by the GitHub build (see .github/workflows/mac.yml), which allows the app to
+/// Started by the GitHub build (see .github/workflows/build.yml), which allows the app to
 /// control the Mac and adds the address 127.0.0.2.
 #[cfg(all(test, target_os = "macos"))]
 mod mac_tests {

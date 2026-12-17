@@ -2,3 +2,7 @@
 [target.x86_64-pc-windows-gnu]
 linker = "C:/Users/Sakura/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/x86_64-w64-mingw32-gcc.exe"
 rustflags = ["-C", "link-self-contained=no", "-C", "dlltool=C:/Users/Sakura/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin/dlltool.exe"]
+
+# The finished exe must also run on PCs without the Visual C++ runtime.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

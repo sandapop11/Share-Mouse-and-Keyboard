@@ -4,8 +4,8 @@ Works on macOS 11 or later, on Apple Silicon and Intel.
 
 ## Get the app
 
-1. On GitHub open **Actions**, then the newest green **Mac app** run.
-2. Under **Artifacts** download **ShareMouse-mac** (you must be signed in to GitHub) and unzip it. If there is another zip inside, unzip that too.
+1. Download **ShareMouse-mac.zip** from the [latest release](https://github.com/sandapop11/Share-Mouse-and-Keyboard/releases/latest).
+2. Unzip it.
 3. Move **ShareMouse** to **Applications**.
 
 To build it on a Mac instead: install Rust from rustup.rs, then run `mac/bundle.sh`. The app ends up in `dist`.

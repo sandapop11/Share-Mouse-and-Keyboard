@@ -1,0 +1,122 @@
+# Tests and builds the Windows and Mac apps on every push. When the version in
+# app/Cargo.toml has no release yet, a push to main also publishes one.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: app
+    shell: bash
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Tests
+        run: ../.github/report.sh cargo test --locked
+
+      - name: Build the app
+        run: |
+          ../.github/report.sh cargo build --release --locked
+          mkdir -p dist
+          cp target/release/sharemouse.exe dist/ShareMouse-windows.exe
+
+      - name: Check that it runs without extra downloads
+        run: |
+          if grep -qai vcruntime140 dist/ShareMouse-windows.exe; then
+            echo "::error::The app needs the Visual C++ runtime, which many PCs don't have."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ShareMouse-windows
+          path: app/dist/ShareMouse-windows.exe
+          if-no-files-found: error
+
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Tests
+        run: ../.github/report.sh cargo test --locked
+
+      - name: Build the app
+        run: ../.github/report.sh mac/bundle.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ShareMouse-mac
+          path: app/dist/ShareMouse-mac.zip
+          if-no-files-found: error
+
+      - name: Use the app on this Mac
+        env:
+          SM_APP: ${{ github.workspace }}/app/dist/ShareMouse.app/Contents/MacOS/sharemouse
+          SM_LOG: /tmp/sharemouse.log
+          SM_SHOT: /tmp/desktop.png
+        run: |
+          sudo ifconfig lo0 alias 127.0.0.2
+          ../.github/report.sh cargo test --locked mac_app_end_to_end -- --ignored --nocapture
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results
+          path: |
+            /tmp/sharemouse.log
+            /tmp/desktop.png
+          if-no-files-found: ignore
+
+  release:
+    needs: [windows, mac]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Is this version new?
+        id: version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          tags=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          if grep -qxF "v$version" <<< "$tags"; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::v$version is already released. Raise the version in app/Cargo.toml to publish a new one."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@v8
+        if: steps.version.outputs.new == 'true'
+        with:
+          pattern: ShareMouse-*
+          path: app/dist
+          merge-multiple: true
+
+      - name: Publish
+        if: steps.version.outputs.new == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" dist/ShareMouse-windows.exe dist/ShareMouse-mac.zip \
+            --target "$GITHUB_SHA" --title "ShareMouse ${TAG#v}" \
+            --notes-file ../.github/release-notes.md
