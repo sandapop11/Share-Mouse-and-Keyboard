@@ -11,6 +11,9 @@ mod net;
 mod protocol;
 mod settings;
 mod switching;
+mod transfer;
+#[cfg(windows)]
+mod virtual_files;
 
 use std::path::PathBuf;
 

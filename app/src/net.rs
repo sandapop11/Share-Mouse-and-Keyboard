@@ -6,6 +6,9 @@ use crate::input;
 use crate::protocol::{self, ty, Packet, BIG, ID_ALL, SMALL};
 use crate::settings::{self, Settings};
 use crate::switching::{self, Dir};
+use crate::transfer;
+#[cfg(windows)]
+use crate::virtual_files;
 use rand::RngCore;
 use std::collections::{HashMap, VecDeque};
 use std::io::{Read, Write};
@@ -58,6 +61,8 @@ struct Conn {
     writer: Mutex<Writer>,
     reader: Mutex<Option<TcpStream>>,
     trusted: AtomicBool,
+    /// The other side is ShareMouse, not the original app.
+    sharemouse: AtomicBool,
     alive: AtomicBool,
     machine_id: AtomicU32,
     name: Mutex<String>,
@@ -75,10 +80,23 @@ impl Conn {
     }
 }
 
+impl ClipState {
+    /// The clipboard now holds files, so any text or picture copied next is new, even if
+    /// it is the same as the one before the files.
+    fn files_replace_the_rest(&mut self) {
+        self.last_text = Some(String::new());
+        self.last_image_hash = Some(0);
+    }
+}
+
 #[derive(Default)]
 struct ClipState {
     last_text: Option<String>,
     last_image_hash: Option<u64>,
+    /// Clipboard state in which copied files were last looked for.
+    files_mark: Option<u64>,
+    /// Last file offer received; it arrives once per connection.
+    last_offer: Option<(u32, u32)>,
     incoming: HashMap<u32, (u8, Vec<u8>)>,
 }
 
@@ -100,6 +118,9 @@ pub struct Engine {
     show_settings: AtomicBool,
     pending_settings: Mutex<Option<Settings>>,
     clip: Mutex<ClipState>,
+    share: transfer::Share,
+    #[cfg(windows)]
+    file_clip: std::sync::OnceLock<Option<virtual_files::Clipboard>>,
     dialing: Mutex<HashMap<String, Instant>>,
     last_jump: Mutex<Instant>,
     ctx: egui::Context,
@@ -129,6 +150,9 @@ impl Engine {
             show_settings: AtomicBool::new(false),
             pending_settings: Mutex::new(None),
             clip: Mutex::new(ClipState::default()),
+            share: transfer::Share::default(),
+            #[cfg(windows)]
+            file_clip: std::sync::OnceLock::new(),
             dialing: Mutex::new(HashMap::new()),
             last_jump: Mutex::new(Instant::now() - Duration::from_secs(1)),
             ctx,
@@ -145,7 +169,13 @@ impl Engine {
         }
         {
             let e2 = e.clone();
-            thread::spawn(move || e2.listener_loop());
+            let port = e.settings().tcp_port.wrapping_add(1);
+            thread::spawn(move || e2.listener_loop(port, |e, s| e.run_conn(s, None)));
+        }
+        {
+            let e2 = e.clone();
+            let port = e.settings().tcp_port;
+            thread::spawn(move || e2.listener_loop(port, |e, s| e.serve_files(s)));
         }
         {
             let e2 = e.clone();
@@ -470,8 +500,7 @@ impl Engine {
 
     // ----- connections -----
 
-    fn listener_loop(self: Arc<Self>) {
-        let port = self.settings().tcp_port.wrapping_add(1);
+    fn listener_loop(self: Arc<Self>, port: u16, handle: fn(Arc<Self>, TcpStream)) {
         let listener = loop {
             match TcpListener::bind(("0.0.0.0", port)) {
                 Ok(l) => break l,
@@ -493,7 +522,7 @@ impl Engine {
             }
             if let Ok(s) = s {
                 let e = self.clone();
-                thread::spawn(move || e.run_conn(s, None));
+                thread::spawn(move || handle(e, s));
             }
         }
     }
@@ -587,6 +616,7 @@ impl Engine {
             writer: Mutex::new(Writer { stream: s, enc: CbcStream::new(&keys.aes), sent_random: false }),
             reader: Mutex::new(None),
             trusted: AtomicBool::new(false),
+            sharemouse: AtomicBool::new(false),
             alive: AtomicBool::new(true),
             machine_id: AtomicU32::new(0),
             name: Mutex::new(dialled.clone().unwrap_or_default()),
@@ -715,13 +745,16 @@ impl Engine {
         false
     }
 
-    fn process(&self, conn: &Arc<Conn>, p: Packet) {
+    fn process(self: &Arc<Self>, conn: &Arc<Conn>, p: Packet) {
         if self.is_duplicate(&p) {
             return;
         }
         let des = p.des();
         let t = p.ty();
         if t & 0x80 != 0 && !(124..=127).contains(&t) {
+            if is_sharemouse_matrix(&p) {
+                conn.sharemouse.store(true, Ordering::SeqCst);
+            }
             self.receive_matrix(&p);
             return;
         }
@@ -741,6 +774,7 @@ impl Engine {
                 self.controller.store(p.src(), Ordering::SeqCst);
                 self.log(&format!("Now controlled by {}", conn.name.lock().unwrap()));
             }
+            ty::FILE_OFFER if for_me => self.on_file_offer(conn, &p),
             ty::NEXT_MACHINE if for_me => self.on_next_machine(&p),
             ty::CLIPBOARD_TEXT | ty::CLIPBOARD_IMAGE => {
                 let mut c = self.clip.lock().unwrap();
@@ -873,6 +907,114 @@ impl Engine {
         }
     }
 
+    // ----- copied files -----
+
+    fn files_allowed(&self) -> bool {
+        let s = self.settings();
+        s.share_clipboard && s.transfer_file
+    }
+
+    /// Announce files copied since the last look. True when the clipboard holds files.
+    fn check_copied_files(&self, cb: &mut arboard::Clipboard) -> bool {
+        let before = clipboard_sequence();
+        let files = match cb.get().file_list() {
+            Ok(f) => f,
+            // Try again next time instead of missing the copy.
+            Err(arboard::Error::ClipboardOccupied) => return false,
+            Err(_) => Vec::new(),
+        };
+        let mark = before.unwrap_or_else(|| hash(format!("{files:?}").as_bytes()));
+        {
+            let mut st = self.clip.lock().unwrap();
+            let last = st.files_mark.replace(mark);
+            if files.is_empty() {
+                return false;
+            }
+            // First look: remember what's there, don't send it.
+            if last.is_none() || last == Some(mark) {
+                return true;
+            }
+            st.files_replace_the_rest();
+        }
+        if self.files_allowed() {
+            self.offer_files(files);
+        }
+        true
+    }
+
+    fn offer_files(&self, files: Vec<std::path::PathBuf>) {
+        let mut ids: Vec<u32> = self
+            .trusted()
+            .iter()
+            .filter(|c| c.sharemouse.load(Ordering::SeqCst))
+            .map(|c| c.machine_id.load(Ordering::SeqCst))
+            .collect();
+        ids.sort_unstable();
+        ids.dedup();
+        if ids.is_empty() {
+            self.log("Files copied, but no other computer runs ShareMouse; not offered.");
+            return;
+        }
+        let count = files.len();
+        let offer = self.share.offer(files);
+        for id in ids {
+            let mut p = Packet::new(ty::FILE_OFFER);
+            p.set_des(id);
+            p.set_word(0, offer as i32);
+            p.set_word(1, count as i32);
+            self.queue(p);
+        }
+        self.log(&format!("{count} copied item(s) can be pasted on the other computers."));
+    }
+
+    fn serve_files(self: Arc<Self>, s: TcpStream) {
+        let Some(keys) = self.keys() else { return };
+        let peer = s.peer_addr().map(|a| a.ip().to_string()).unwrap_or_default();
+        if let Err(e) = self.share.serve(s, &keys.aes, || self.is_running() && self.files_allowed()) {
+            if e.kind() == std::io::ErrorKind::InvalidData {
+                self.log(&format!("Refused a file connection from {peer}: {e}"));
+            }
+        }
+    }
+
+    fn on_file_offer(self: &Arc<Self>, conn: &Conn, p: &Packet) {
+        let offer = p.word(0) as u32;
+        if !self.files_allowed() {
+            return;
+        }
+        {
+            let mut st = self.clip.lock().unwrap();
+            if st.last_offer.replace((p.src(), offer)) == Some((p.src(), offer)) {
+                return;
+            }
+            st.files_replace_the_rest();
+        }
+        let Some(keys) = self.keys() else { return };
+        let name = conn.name.lock().unwrap().clone();
+        let addr = SocketAddr::new(conn.peer.ip(), self.settings().tcp_port);
+        let remote = transfer::Remote::new(name.clone(), addr, keys.aes, offer);
+        #[cfg(windows)]
+        {
+            let e = Arc::downgrade(self);
+            let clip = self.file_clip.get_or_init(|| {
+                virtual_files::Clipboard::start(Arc::new(move |m: &str| {
+                    if let Some(e) = e.upgrade() {
+                        e.log(m);
+                    }
+                }))
+            });
+            if let Some(c) = clip {
+                c.set(Arc::new(remote));
+                self.log(&format!("{} item(s) copied on {name}: paste to bring them here.", p.word(1)));
+            }
+        }
+        #[cfg(not(windows))]
+        {
+            let _ = remote;
+            self.log(&format!("Files were copied on {name}, but pasting them only works on Windows."));
+        }
+    }
+
     fn clipboard_loop(self: Arc<Self>) {
         let mut cb = None;
         while self.running.load(Ordering::SeqCst) {
@@ -884,6 +1026,9 @@ impl Engine {
                 cb = arboard::Clipboard::new().ok();
             }
             let Some(c) = cb.as_mut() else { continue };
+            if self.check_copied_files(c) {
+                continue;
+            }
             if let Ok(text) = c.get_text() {
                 let changed = {
                     let mut st = self.clip.lock().unwrap();
@@ -966,6 +1111,14 @@ fn read_full(s: &mut TcpStream, buf: &mut [u8], conn: &Conn) -> std::io::Result<
     Ok(())
 }
 
+/// Windows counts every clipboard change, so copying the same files again is noticed.
+fn clipboard_sequence() -> Option<u64> {
+    #[cfg(windows)]
+    return Some(unsafe { windows_sys::Win32::System::DataExchange::GetClipboardSequenceNumber() } as u64);
+    #[cfg(not(windows))]
+    None
+}
+
 fn hash(b: &[u8]) -> u64 {
     use std::hash::{Hash, Hasher};
     let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -1010,11 +1163,15 @@ fn matrix_packets(s: &Settings) -> Vec<Packet> {
         .collect()
 }
 
+fn is_sharemouse_matrix(p: &Packet) -> bool {
+    p.word(0) & !1 == MATRIX_EXT
+}
+
 /// Take over one slot of another computer's layout. False when ours is newer.
 /// The original app can't express "vertical", so its one-row layouts keep our direction.
 fn merge_matrix(s: &mut Settings, p: &Packet) -> bool {
     let ext = p.word(0);
-    if ext & !1 == MATRIX_EXT {
+    if is_sharemouse_matrix(p) {
         let stamp = p.word(1) as u32;
         if stamp < s.matrix_stamp {
             return false;

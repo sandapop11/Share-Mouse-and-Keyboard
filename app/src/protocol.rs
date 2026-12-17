@@ -27,6 +27,9 @@ pub mod ty {
     pub const MACHINE_SWITCHED: u8 = 77;
     pub const CLIPBOARD_ASK: u8 = 78;
     pub const CLIPBOARD_PUSH: u8 = 79;
+    /// ShareMouse only: files were copied. Word 0 = number to ask for them by, word 1 = how
+    /// many items. Never sent to the original app.
+    pub const FILE_OFFER: u8 = 100;
     pub const NEXT_MACHINE: u8 = 121;
     pub const KEYBD: u8 = 122;
     pub const MOUSE: u8 = 123;

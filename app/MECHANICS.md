@@ -81,4 +81,5 @@ Addresses are method RVAs in MouseWithoutBorders.exe (namespace `MouseWithoutBor
 - Text: UTF-16LE, raw deflate; parts split by `{4CFF57F7-BEDD-43d5-AE8F-27A61E886F2F}`, tags RTF/HTM/TXT.
 - Up to 1048576 bytes in-band: 64-byte packets 124 (text) / 125 (image), 48 data bytes at offset 16, des 255, then 76.
 - Pictures: the helper program (MouseWithoutBordersHelper.exe, FormHelper::WndProc @0x2c1c) saves Clipboard.GetImage() as PNG into a MemoryStream and sends GetBuffer(); the receiver reads with Image.FromStream. We send PNG and accept PNG/BMP.
-- Over 1 MB and files: bulk channel on port 15100 (not built in this version).
+- Text and pictures over 1 MB: the original uses the bulk channel on port 15100 (not built in this version).
+- Files (ShareMouse protocol, not the original's; see src/transfer.rs): copying files sends a small packet, type 100, with an offer number, only to computers known to run ShareMouse. The receiver puts a COM data object (FileGroupDescriptorW + FileContents) on its clipboard. On paste it connects to port 15100 of the sender, gets the file list and reads the contents in pieces of up to 1 MB. ChaCha20-Poly1305 with fresh keys per connection, derived from the security key. Links to folders and paths over 259 characters are left out and logged.

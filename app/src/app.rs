@@ -518,7 +518,10 @@ impl ShareMouse {
             let ui = &mut cols[0];
             ui.checkbox(&mut e.share_clipboard, "Share Clipboard");
             ui.add_enabled_ui(e.share_clipboard, |ui| {
-                ui.checkbox(&mut e.transfer_file, "Transfer file");
+                ui.checkbox(&mut e.transfer_file, "Transfer files").on_hover_text(
+                    "Copy files or folders on one computer and paste them on another. \
+                     Both computers need ShareMouse.",
+                );
             });
             ui.checkbox(&mut e.block_screen_saver, "Block Screen Saver on other machines");
             ui.checkbox(&mut e.hide_logon_logo, "Hide logo from Logon Screen");
