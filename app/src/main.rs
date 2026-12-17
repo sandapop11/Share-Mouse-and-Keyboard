@@ -1,7 +1,8 @@
-// Mouse Across: share one mouse and keyboard between up to four computers.
+// ShareMouse: share one mouse and keyboard between up to four computers.
 // Behaviour follows the rule sheet in MECHANICS.md (rebuilt from the original's code).
 
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// GUI app in every build, debug included: no console window on launch.
+#![windows_subsystem = "windows"]
 
 mod app;
 mod crypto;
@@ -23,7 +24,7 @@ fn main() -> eframe::Result<()> {
     }
 
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("Mouse Across")
+        .with_title("ShareMouse")
         .with_inner_size([app::WINDOW_W, app::WINDOW_H])
         .with_min_inner_size([620.0, 460.0]);
     if screenshot.is_some() {
@@ -50,8 +51,8 @@ fn main() -> eframe::Result<()> {
 
     let shot = screenshot.clone();
     eframe::run_native(
-        "Mouse Across",
+        "ShareMouse",
         options,
-        Box::new(move |cc| Ok(Box::new(app::MouseAcross::new(cc, shot)))),
+        Box::new(move |cc| Ok(Box::new(app::ShareMouse::new(cc, shot)))),
     )
 }

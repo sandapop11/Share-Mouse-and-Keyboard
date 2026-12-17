@@ -24,7 +24,7 @@ enum Tab {
     IpMappings,
 }
 
-pub struct MouseAcross {
+pub struct ShareMouse {
     engine: Arc<Engine>,
     saved: Settings,
     edit: Settings,
@@ -44,7 +44,7 @@ pub struct MouseAcross {
     shot_requested: bool,
 }
 
-impl MouseAcross {
+impl ShareMouse {
     pub fn new(cc: &eframe::CreationContext<'_>, screenshot: Option<PathBuf>) -> Self {
         setup_style(&cc.egui_ctx);
         let mut s = Settings::load();
@@ -177,7 +177,7 @@ fn setup_style(ctx: &egui::Context) {
     ctx.set_global_style(style);
 }
 
-impl eframe::App for MouseAcross {
+impl eframe::App for ShareMouse {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.handle_screenshot(&ctx);
@@ -240,7 +240,7 @@ impl eframe::App for MouseAcross {
     }
 }
 
-impl MouseAcross {
+impl ShareMouse {
     fn footer(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             if ui.link("Help").clicked() {
@@ -596,7 +596,7 @@ impl MouseAcross {
                 });
         }
         if let Some(msg) = self.message.clone() {
-            egui::Window::new("Mouse Across")
+            egui::Window::new("ShareMouse")
                 .collapsible(false)
                 .resizable(false)
                 .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
@@ -625,12 +625,12 @@ impl MouseAcross {
         }
         if self.show_about {
             let mut open = true;
-            egui::Window::new("About Mouse Across")
+            egui::Window::new("About ShareMouse")
                 .open(&mut open)
                 .collapsible(false)
                 .resizable(false)
                 .show(ctx, |ui| {
-                    ui.label(RichText::new("Mouse Across").strong().size(16.0));
+                    ui.label(RichText::new("ShareMouse").strong().size(16.0));
                     ui.label(format!("Version {}", env!("CARGO_PKG_VERSION")));
                     ui.add_space(4.0);
                     ui.label("Control up to four computers with one mouse and keyboard.");

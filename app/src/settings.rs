@@ -96,19 +96,27 @@ impl Default for Settings {
     }
 }
 
-fn settings_path() -> PathBuf {
+const SETTINGS_DIR: &str = "ShareMouse";
+/// Folder used while the app was called "Mouse Across"; read once to carry settings over.
+const OLD_SETTINGS_DIR: &str = "MouseAcross";
+
+fn settings_path(dir: &str) -> PathBuf {
     let base = std::env::var_os("APPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| std::env::temp_dir());
-    base.join("MouseAcross").join("settings.json")
+    base.join(dir).join("settings.json")
 }
 
 impl Settings {
     pub fn load() -> Self {
-        let mut s: Settings = std::fs::read(settings_path())
+        let path = settings_path(SETTINGS_DIR);
+        let migrate = !path.exists();
+        let source = if migrate { settings_path(OLD_SETTINGS_DIR) } else { path };
+        let loaded: Option<Settings> = std::fs::read(source)
             .ok()
-            .and_then(|b| serde_json::from_slice(&b).ok())
-            .unwrap_or_default();
+            .and_then(|b| serde_json::from_slice(&b).ok());
+        let migrated = migrate && loaded.is_some();
+        let mut s = loaded.unwrap_or_default();
         if s.machine_id == 0 {
             s.machine_id = loop {
                 let v: u32 = rand::random();
@@ -117,12 +125,14 @@ impl Settings {
                 }
             };
             s.save();
+        } else if migrated {
+            s.save();
         }
         s
     }
 
     pub fn save(&self) {
-        let p = settings_path();
+        let p = settings_path(SETTINGS_DIR);
         if let Some(dir) = p.parent() {
             let _ = std::fs::create_dir_all(dir);
         }
@@ -200,6 +210,7 @@ pub fn local_machine_name() -> String {
         .to_uppercase()
 }
 
+/// Must not change with the app name: saved keys can only be decrypted with this exact value.
 const ENTROPY: &[u8] = b"MouseAcross-key-v1";
 
 #[cfg(windows)]
