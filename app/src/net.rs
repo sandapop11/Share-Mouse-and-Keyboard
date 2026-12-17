@@ -1513,11 +1513,30 @@ mod mac_tests {
         user_moves(0.0, middle, -400, 0);
         wait("left edge switches to the other computer", || got(&|p| p.ty() == ty::MACHINE_SWITCHED));
         a.seen.lock().unwrap().clear();
-        user_moves(0.0, middle, -30, 7);
-        wait("movement is sent", || got(&|p| p.ty() == ty::MOUSE && p.word(3) == wm::MOVE));
+        // While the pointer is held, a mouse reports small distances around that point.
+        let c = b.center();
+        let pushes = |dx: i32, dy: i32| user_moves((c.0 + dx) as f64, (c.1 + dy) as f64, dx as i64, dy as i64);
+        let moves = || -> Vec<(i32, i32)> {
+            let seen = a.seen.lock().unwrap();
+            let moves = seen.iter().filter(|p| p.ty() == ty::MOUSE && p.word(3) == wm::MOVE);
+            moves
+                .map(|p| {
+                    let x = switching::from_universal(p.word(0), 0, b.right);
+                    (x, switching::from_universal(p.word(1), 0, b.bottom))
+                })
+                .collect()
+        };
+        pushes(-30, 7);
+        wait("movement is sent", || !moves().is_empty());
+        let (x, y) = (b.right - switching::LANDING_INSET_PX - 30, middle as i32 + 7);
+        println!("expected about {:?}, sent {:?}", (x, y), moves());
+        assert!(moves().iter().any(|m| (m.0 - x).abs() <= 2 && (m.1 - y).abs() <= 2), "distance is kept");
         user_types(11);
         wait("typing is sent", || got(&|p| p.ty() == ty::KEYBD && p.word(2) == 0x42 && p.word(3) & KEY_UP_FLAG != 0));
-        user_moves(0.0, middle, 100_000, 0);
+        for _ in 0..3 {
+            pushes(40, 0);
+        }
+        println!("sent on the way back: {:?}", moves());
         wait("right edge comes back", || logged("Control is back on this computer"));
         thread::sleep(Duration::from_millis(300));
         a.seen.lock().unwrap().clear();
